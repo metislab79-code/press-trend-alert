@@ -369,13 +369,13 @@ GET https://news.google.com/rss/search?q={URL인코딩 키워드}+when:{기간}&
 ## 15. 브랜드 자산
 
 - 메티스랩 로고 `assets/metislab-logo.jpg`(2000×772): 상단 바, 푸터.
-- 시도 휘장 16개 `assets/emblems/{id}.svg|png`: 위키미디어 공용. 출처·라이선스는 `data/emblems.json` (`{ note, emblems: { id: { file, source, license } } }`). 서울·부산·대구·인천·전남광주·대전·울산·세종·경기·강원·충북 퍼블릭 도메인, 경남 CC0, 충남·전북·경북·제주 라이선스 확인 필요. 각 시도 공식 CI와 다를 수 있으므로 공식 파일이 있으면 교체.
+- 시도 휘장 16개 `assets/emblems/{id}.svg|png`: 위키미디어 공용. 출처·라이선스는 `data/emblems.json` (`{ note, emblems: { id: { file, source, license } } }`). 경남은 CC0, 나머지 15개는 퍼블릭 도메인. 휘장·상표로서의 사용은 각 시도 규정을 따름. 전남광주 휘장은 한 줄 글자 배치라 두 줄로 재배치해 쓴다. 각 시도 공식 CI와 다를 수 있으므로 공식 파일이 있으면 교체.
 - 앱 아이콘: 로고 그라데이션 둥근 사각형 위 흰 신문 도안(주 색 머리띠, 하늘색 줄, 주황·초록 블록). 192·512 PNG(512는 maskable).
 
 ## 16. PWA
 
 - `manifest.json`: name "언론동향알리미", short_name "언론동향", lang ko, start_url/scope "./", standalone, theme #00739E, background #fff, 아이콘 192·512·maskable·svg.
-- `sw.js`: 설치 시 앱 껍데기(index, manifest, 아이콘, 로고, data 4종) 캐시. GET 같은 출처 요청은 **네트워크 우선, 실패 시 캐시**. `/api/`, `/.netlify/`는 가로채지 않음. 화면을 바꿀 때마다 `VERSION`(현재 `pta-v15`)을 올린다.
+- `sw.js`: 설치 시 앱 껍데기(index, manifest, 아이콘, 로고, data 4종) 캐시. GET 같은 출처 요청은 **네트워크 우선, 실패 시 캐시**. `/api/`, `/.netlify/`는 가로채지 않음. 화면을 바꿀 때마다 `VERSION`(현재 `pta-v16`)을 올린다.
 - iOS: `apple-mobile-web-app-capable`, `apple-touch-icon`.
 
 ## 17. 비기능 요구

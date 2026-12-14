@@ -56,8 +56,8 @@
 
 - AI Studio 미리보기에는 Netlify 서버 함수가 없어 `/api/news` 호출이 실패하고 "수집에 실패했습니다"가 뜹니다. 화면·디자인 수정은 그대로 확인할 수 있고, 실제 수집은 Netlify에 다시 배포하거나 `node tools/dev-server.js`로 로컬에서 확인하세요.
 - AI Studio가 React 등으로 바꾸자고 제안해도, 이 앱은 빌드 도구 없는 단일 HTML이 원칙입니다.
-- 수정한 파일을 이 폴더에 덮어쓴 뒤 `netlify deploy --prod --dir . --functions netlify/functions --no-build`로 배포합니다. 화면을 바꿨다면 `sw.js`의 `VERSION` 값(현재 pta-v15)도 올려야 설치된 앱에 바로 반영됩니다.
+- 수정한 파일을 이 폴더에 덮어쓴 뒤 `netlify deploy --prod --dir . --functions netlify/functions --no-build`로 배포합니다. 화면을 바꿨다면 `sw.js`의 `VERSION` 값(현재 pta-v16)도 올려야 설치된 앱에 바로 반영됩니다.
 
 ## 휘장 출처
 
-시도 휘장은 위키미디어 공용(Wikimedia Commons)에서 받았습니다. 각 파일의 출처와 라이선스는 `data/emblems.json`에 있습니다. 충남·전북·경북·제주 4개는 라이선스 확인이 필요합니다. 각 시도 공식 CI와 세부가 다를 수 있습니다.
+시도 휘장은 위키미디어 공용(Wikimedia Commons)에서 받았습니다. 각 파일의 출처와 라이선스는 `data/emblems.json`에 있습니다. 저작권은 모두 퍼블릭 도메인 또는 CC0입니다(2026. 12. 15. 확인). 휘장·상표로서의 사용은 각 시도 규정을 따라야 하며, 전남광주 휘장은 읽을 수 있도록 두 줄로 재배치했습니다. 각 시도 공식 CI와 세부가 다를 수 있습니다.

@@ -539,7 +539,7 @@ async function loadData() {
   S.signals = LS.get('signals', null) || structuredClone(s);
   S.press = p;
   try { S.emblems = (await fetch('data/emblems.json', { cache: 'no-cache' }).then((r) => r.json())).emblems || {}; } catch { S.emblems = {}; }
-  if (Object.keys(S.emblems).length) $('#basisNote').textContent += '시도 휘장: 위키미디어 공용(퍼블릭 도메인·CC0). ';
+  if (Object.keys(S.emblems).length) $('#basisNote').textContent += '시도 휘장: 위키미디어 공용(저작권은 퍼블릭 도메인·CC0, 휘장 사용은 각 시도 규정에 따름). ';
 }
 
 /* ===================== 키워드 구성 ===================== */
