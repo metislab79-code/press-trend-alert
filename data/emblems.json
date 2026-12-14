@@ -1,0 +1,85 @@
+{
+ "note": "시도 휘장: 위키미디어 공용(Wikimedia Commons). 각 시도 공식 CI와 세부가 다를 수 있음",
+ "emblems": {
+  "seoul": {
+   "file": "seoul.svg",
+   "source": "https://commons.wikimedia.org/wiki/File:Logo_of_Seoul%2C_South_Korea.svg",
+   "license": "Public domain"
+  },
+  "busan": {
+   "file": "busan.svg",
+   "source": "https://commons.wikimedia.org/wiki/File:Symbol_of_Busan_%282023%E2%80%93%29.svg",
+   "license": "Public domain"
+  },
+  "daegu": {
+   "file": "daegu.svg",
+   "source": "https://commons.wikimedia.org/wiki/File:Symbol_of_Daegu.svg",
+   "license": "Public domain"
+  },
+  "incheon": {
+   "file": "incheon.svg",
+   "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_Incheon.svg",
+   "license": "Public domain"
+  },
+  "jngj": {
+   "file": "jngj.svg",
+   "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_Jeonnam%E2%80%93Gwangju_Special_Metropolitan_City.svg",
+   "license": "Public domain"
+  },
+  "daejeon": {
+   "file": "daejeon.svg",
+   "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_Daejeon.svg",
+   "license": "Public domain"
+  },
+  "ulsan": {
+   "file": "ulsan.svg",
+   "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_Ulsan.svg",
+   "license": "Public domain"
+  },
+  "sejong": {
+   "file": "sejong.svg",
+   "source": "https://commons.wikimedia.org/wiki/File:Seal_of_Sejong_City%2C_South_Korea.svg",
+   "license": "Public domain"
+  },
+  "gyeonggi": {
+   "file": "gyeonggi.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_Gyeonggi_Province_%282021%29.svg",
+   "license": "Public domain"
+  },
+  "gangwon": {
+   "file": "gangwon.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_Gangwon_State.svg",
+   "license": "Public domain"
+  },
+  "chungbuk": {
+   "file": "chungbuk.svg",
+   "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_North_Chungcheong_Province.svg",
+   "license": "Public domain"
+  },
+  "chungnam": {
+   "file": "chungnam.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_South_Chungcheong_Province.svg",
+   "license": "확인 필요"
+  },
+  "jeonbuk": {
+   "file": "jeonbuk.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_Jeonbuk_State.svg",
+   "license": "확인 필요"
+  },
+  "gyeongbuk": {
+   "file": "gyeongbuk.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_North_Gyeongsang_Province.svg",
+   "license": "확인 필요"
+  },
+  "gyeongnam": {
+   "file": "gyeongnam.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_South_Gyeongsang_Province.png",
+   "license": "CC0"
+  },
+  "jeju": {
+   "file": "jeju.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_Jeju_Province.svg",
+   "license": "확인 필요"
+  }
+ }
+}

@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00739E">
+<meta name="description" content="중앙행정기관·광역시도 언론 보도를 TPESTRE 요인별 기회·위협으로 정리하는 언론동향알리미">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="언론동향알리미">
+<title>언론동향알리미</title>
+<style>
+/* 글꼴: 페이퍼로지(Paperlogy, 눈누 무료 글꼴) */
+@font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  /* 메티스랩 로고 색 */
+  --m-yellow:#E6E21A; --m-lime:#A9CF6B; --m-teal:#5DBDB2; --m-blue:#00A9DD; --m-gray:#666666;
+  --grad:linear-gradient(100deg,#E6E21A 0%,#A9CF6B 32%,#5DBDB2 64%,#00A9DD 100%);
+  --grad-soft:linear-gradient(115deg,rgba(230,226,26,.10) 0%,rgba(169,207,107,.10) 35%,rgba(93,189,178,.10) 65%,rgba(0,169,221,.12) 100%);
+  /* 글자 대비를 맞춘 짙은 톤 */
+  --primary:#00739E; --primary-ink:#005A7D; --primary-50:#EBF6FA; --primary-100:#CFEAF4;
+  --ink:#24292E; --sub:#50565C; --muted:#6A7077; --line:#E3E6E8; --line-2:#EEF0F1; --bg:#F7F8F6; --white:#fff;
+  --threat:#B4470D; --threat-bg:#FDF1E8; --threat-line:#E8823A;
+  --opp:#2E7A4C; --opp-bg:#EEF7E7; --opp-line:#86BF5A;
+  --neutral:#555B61; --neutral-bg:#EFF1F2;
+  --radius:14px; --radius-sm:10px;
+  --shadow:0 1px 2px rgba(20,40,50,.04),0 4px 14px rgba(20,40,50,.05);
+  --shadow-hover:0 2px 4px rgba(0,90,125,.06),0 10px 24px rgba(0,90,125,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Paperlogy',"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:15.5px;line-height:1.65;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h1,h2,h3{margin:0;line-height:1.35;letter-spacing:-.02em}
+h2{font-size:18px;font-weight:700}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--white);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:500;white-space:nowrap;color:var(--sub);transition:border-color .15s,background .15s,color .15s}
+.btn:hover{border-color:var(--primary);color:var(--primary-ink)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+.btn.primary:hover{background:var(--primary-ink);border-color:var(--primary-ink);color:#fff}
+.btn:focus-visible,.card:focus-visible,.fcard:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.tab:focus-visible{outline:3px solid rgba(0,169,221,.45);outline-offset:2px}
+
+/* 상단 바: 로고 그라데이션 띠 + 로고 */
+.appbar{background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.appbar::before{content:"";display:block;height:4px;background:var(--grad)}
+.appbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px;min-width:0}
+.brand img{height:30px;width:auto;display:block}
+.brand .divider{width:1px;height:22px;background:var(--line)}
+.brand .product{font-weight:700;font-size:17px;color:var(--ink);letter-spacing:-.03em;white-space:nowrap}
+.appbar .tagline{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.08em}
+@media(max-width:560px){.appbar .tagline{display:none}.brand img{height:26px}.brand .product{font-size:16px}}
+
+/* 화면 1: 기관 선택 */
+.hero{background:var(--grad-soft),var(--white);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:34px;padding-bottom:26px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--primary-ink);text-transform:uppercase}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--grad)}
+.hero h1{font-size:28px;font-weight:700;margin:10px 0 8px;letter-spacing:-.035em}
+@media(min-width:760px){.hero h1{font-size:34px}}
+.hero .lead{color:var(--sub);margin:0 0 20px;font-size:16px;max-width:640px}
+.factor-strip{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.factor-strip span{font-size:13px;font-weight:600;color:var(--sub);background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.factor-strip b{color:var(--primary-ink);margin-right:4px}
+.search{width:100%;min-height:54px;border:1px solid #CDD3D7;border-radius:999px;padding:0 22px 0 48px;font-size:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2300739E' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='6.5'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E") no-repeat 18px center;box-shadow:var(--shadow)}
+.search:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 4px rgba(0,169,221,.15)}
+.picker{padding-top:8px;padding-bottom:20px}
+.tabs{display:flex;gap:0;margin:18px 0 16px;border-bottom:1px solid var(--line)}
+.tab{flex:1;min-height:50px;background:none;border:0;border-bottom:3px solid transparent;font-size:16px;color:var(--muted);font-weight:600;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--ink);border-image:var(--grad) 1;border-bottom-width:3px;border-bottom-style:solid}
+.tab span{font-size:13px;color:var(--muted);font-weight:500;margin-left:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 18px;min-height:70px;text-align:left;display:flex;flex-direction:column;justify-content:center;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad);opacity:0;transition:opacity .15s}
+.card:hover{border-color:var(--primary-100);box-shadow:var(--shadow-hover)}
+.card:hover::before{opacity:1}
+.top-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card.feat{min-height:92px;padding:16px 18px 16px 22px;border-color:var(--primary-100);background:linear-gradient(100deg,rgba(230,226,26,.10),rgba(93,189,178,.10) 55%,rgba(0,169,221,.12))}
+.card.feat::before{opacity:1}
+.card.feat .nm{font-size:19px}
+.card.feat .tag{font-size:12px;font-weight:600;color:var(--primary-ink);letter-spacing:.04em;margin-bottom:4px}
+.card .nm{font-weight:600;font-size:16px;color:var(--ink)}
+.card.has-emb{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:10px;padding:18px 12px 16px;min-height:150px}
+.card.has-emb::before{left:0;right:0;top:0;bottom:auto;width:auto;height:4px}
+.card .txt{display:flex;flex-direction:column;align-items:center;min-width:0;gap:1px}
+.card.has-emb .nm{font-size:16px;line-height:1.35}
+.emb-box{display:grid;place-items:center;width:76px;height:60px;border-radius:14px;background:linear-gradient(180deg,#fff 0%,#F4F7F6 100%);border:1px solid var(--line-2);flex:none;transition:transform .15s}
+.card.has-emb:hover .emb-box{transform:translateY(-2px)}
+.emb{width:64px;height:48px;object-fit:contain;flex:none;display:block}
+@media(max-width:560px){.card.has-emb{min-height:138px;padding:14px 8px}.emb-box{width:68px;height:54px}.emb{width:56px;height:42px}}
+.head-name{display:flex;align-items:center;gap:12px}
+.head-name .emb{width:56px;height:46px;padding:4px;background:#fff;border:1px solid var(--line-2);border-radius:12px}
+.card .al{font-size:13px;color:var(--muted)}
+.section-title{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.06em;margin:22px 0 10px}
+.recent-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px}
+.recent-head .section-title{margin:0}
+.linkbtn{min-height:44px;padding:0 6px;border:0;background:none;color:var(--muted);font-size:14px;font-weight:500}
+.linkbtn:hover{color:var(--primary-ink);text-decoration:underline;text-underline-offset:3px}
+.recent-item{position:relative;min-width:0}
+.recent-item .card{width:100%;height:100%;padding-right:46px}
+.rm{position:absolute;top:50%;right:4px;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:22px;line-height:1;display:grid;place-items:center}
+.rm:hover{background:var(--threat-bg);color:var(--threat)}
+.rm:focus-visible{outline:3px solid rgba(0,169,221,.45);outline-offset:-2px}
+.empty{color:var(--muted);padding:26px 0;text-align:center}
+
+/* 화면 2 헤더 */
+.head{background:var(--grad-soft),#fff;border-bottom:1px solid var(--line)}
+.head .wrap{padding-top:20px;padding-bottom:16px}
+.head-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.agency-name{font-size:26px;font-weight:700;letter-spacing:-.035em}
+.asof{color:var(--muted);font-size:14px;margin-top:2px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;margin-top:14px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:999px;width:100%;max-width:460px;box-shadow:var(--shadow)}
+.seg button{flex:1;min-height:40px;border:0;background:transparent;border-radius:999px;font-size:15px;color:var(--sub);font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--primary);color:#fff;font-weight:600}
+.ctrls{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}
+.ctrls .seg{flex:1 1 300px}
+.srcsel{display:inline-flex;gap:6px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.srcsel .lbl{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.srcbtn{min-height:44px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14.5px;color:var(--sub);font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.srcbtn::before{content:"";width:9px;height:9px;border-radius:50%;background:#C9CED2}
+.srcbtn[aria-pressed="true"]{border-color:var(--primary);color:var(--ink);font-weight:600;background:#EBF6FA}
+.srcbtn[data-src="google"][aria-pressed="true"]::before{background:#00A9DD}
+.srcbtn[data-src="naver"][aria-pressed="true"]::before{background:#03C75A}
+.srcbtn[aria-disabled="true"]{opacity:.55}
+.meta .src{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:#EEF1F3;color:var(--sub)}
+.meta .src.naver{background:#E6F7EC;color:#1E7A43}
+.banner{margin:14px 0 0;padding:11px 14px;border-radius:var(--radius-sm);font-size:15px}
+.banner.err{background:var(--threat-bg);color:var(--threat);border:1px solid #F5C39B}
+.banner.info{background:var(--primary-50);color:var(--primary-ink);border:1px solid var(--primary-100)}
+.viewtabs{position:sticky;top:64px;z-index:9;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.viewtabs .tabs{margin:0;border:0}
+
+/* 브리핑 */
+.main{padding-top:20px;padding-bottom:40px}
+.summary{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 18px 24px;font-size:17.5px;font-weight:600;line-height:1.55;box-shadow:var(--shadow);overflow:hidden}
+.summary::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--grad)}
+.summary .k{font-size:12.5px;font-weight:600;letter-spacing:.12em;color:var(--primary-ink);display:block;margin-bottom:4px}
+.factors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+@media(min-width:760px){.factors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 10px;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0;transition:border-color .15s,box-shadow .15s}
+.fcard:hover{box-shadow:var(--shadow-hover)}
+.fcard.has-threat{border:2px solid var(--threat-line);padding:11px 13px 9px}
+.fcard.on{background:var(--primary-50);border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,115,158,.12)}
+.fhead{display:flex;flex-direction:column;gap:8px;border:0;background:none;padding:2px 0;text-align:left;min-height:44px;border-radius:8px;width:100%}
+.fhead:focus-visible{outline:3px solid rgba(0,169,221,.45);outline-offset:2px}
+.latest{list-style:none;margin:2px 0 0;padding:0;border-top:1px solid var(--line-2)}
+.latest li{border-bottom:1px dashed var(--line-2)}
+.latest li:last-child{border-bottom:0}
+.latest a{display:grid;grid-template-columns:8px 1fr;gap:2px 8px;text-decoration:none;padding:7px 0;min-height:44px}
+.latest a:hover .lt{color:var(--primary-ink);text-decoration:underline;text-underline-offset:2px}
+.latest .dot{width:8px;height:8px;border-radius:50%;margin-top:7px;background:#B5BABF}
+.latest .dot.threat{background:var(--threat-line)} .latest .dot.opp{background:var(--opp-line)}
+.latest .lt{font-size:14px;font-weight:500;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.latest .lm{grid-column:2;font-size:12px;color:var(--muted)}
+.latest .new{color:var(--threat);font-weight:700;margin-right:4px}
+.latest-empty{font-size:13px;color:var(--muted);padding:8px 0}
+.fcard .fh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.fcard .counts{display:flex;gap:6px;flex-wrap:wrap}
+.fcard .rep{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;border-top:1px dashed var(--line-2);padding-top:6px;margin-top:auto}
+/* 워드 클라우드 */
+.cloud{display:block;position:relative;width:100%}
+.wc{display:block;position:relative;width:100%;height:320px;overflow:hidden}
+.cloud-panel .wc{height:320px;border-radius:12px;background:radial-gradient(ellipse at center,rgba(93,189,178,.07) 0%,rgba(255,255,255,0) 70%)}
+@media(max-width:560px){.cloud-panel .wc{height:280px}}
+.wd{position:absolute;white-space:nowrap;font-weight:700;letter-spacing:-.04em;line-height:1;padding:0;margin:0;border:0;background:none;font-family:inherit;transform-origin:50% 50%}
+.wd.t.c0{color:#A8400A}.wd.t.c1{color:#D0601C}.wd.t.c2{color:#E98A45}
+.wd.o.c0{color:#25693F}.wd.o.c1{color:#3F8F55}.wd.o.c2{color:#6FAE57}
+.wd.n{color:#9AA0A6;font-weight:600}
+button.wd{cursor:pointer;border-radius:6px;transition:opacity .15s}
+.wc:hover button.wd{opacity:.55}
+.wc:hover button.wd:hover,.wc button.wd:focus-visible{opacity:1;background:rgba(255,255,255,.9);box-shadow:0 0 0 2px var(--primary-100)}
+button.wd[aria-pressed="true"]{opacity:1!important;background:var(--primary-50);box-shadow:0 0 0 2px var(--primary)}
+.cloud-empty{color:var(--muted);font-size:13px;display:grid;place-items:center;height:100%}
+ #promptDlg{border:0;border-radius:18px;padding:0;width:min(860px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 24px 60px rgba(0,40,60,.25)}
+#promptDlg::backdrop,#naverDlg::backdrop{background:rgba(20,30,40,.45)}
+#naverDlg{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 24px 60px rgba(0,40,60,.25)}
+.nk-steps{margin:4px 0 6px;padding-left:20px;font-size:14px;color:var(--sub);line-height:1.6}
+.nk-steps a{color:var(--primary);font-weight:600}
+.nk-row{display:flex;gap:8px}
+.nk-row .in{flex:1;min-width:0}
+.nk-msg{min-height:22px;margin-top:10px;font-size:14px;font-weight:600}
+.nk-msg.err{color:var(--threat,#B4470D)}
+.nk-msg.ok{color:#2E7A4C}
+.nk-note{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.nk-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+.nk-actions .left{margin-right:auto}
+.linkbtn{background:none;border:0;padding:0;color:var(--primary);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;min-height:auto}
+.pd{padding:20px 22px 18px;position:relative}
+.pd::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.pd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pd-head h2{font-size:21px;margin-top:4px}
+.pd-lead{color:var(--sub);font-size:14.5px;margin:8px 0 12px}
+.pd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.pd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pd fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 12px 6px;margin:0;min-width:0}
+.pd legend{font-size:13px;font-weight:600;color:var(--primary-ink);padding:0 4px}
+.pd fieldset label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14.5px;cursor:pointer}
+.pd input[type=radio]{accent-color:var(--primary);width:18px;height:18px}
+.pd-out{min-height:260px!important;font-size:13.5px;line-height:1.55;font-family:ui-monospace,"D2Coding",Consolas,monospace;background:#FAFBFA}
+.pd-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.nq-stat{margin-top:8px;font-size:13.5px;color:var(--sub)}
+.newsearch{display:flex;gap:8px;margin-top:12px;max-width:720px}
+.newsearch .search{min-height:46px;box-shadow:none;flex:1;min-width:0}
+.newsearch .btn{flex:none}
+.extra{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;font-size:13px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:2px;background:var(--primary-50);color:var(--primary-ink);border:1px solid var(--primary-100);border-radius:999px;padding:0 0 0 10px;font-size:13px;font-weight:600}
+.chip button{border:0;background:none;width:32px;height:32px;border-radius:50%;color:var(--primary-ink);font-size:16px}
+.chip button:hover{background:var(--primary-100)}
+mark{background:#FFF3B0;color:inherit;border-radius:3px;padding:0 1px}
+@media(max-width:560px){.newsearch{flex-wrap:wrap}.newsearch .btn{flex:1}}
+.cloud-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:14px;box-shadow:var(--shadow)}
+.cloud-panel .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.cloud-panel h2{font-size:17px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.cloud-help{font-size:13px;color:var(--muted);margin:2px 0 0}
+.code{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 5px;border-radius:8px;background:var(--primary);color:#fff;font-size:13px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.threat{background:var(--threat-bg);color:var(--threat)}
+.pill.opp{background:var(--opp-bg);color:var(--opp)}
+.pill.neutral{background:var(--neutral-bg);color:var(--neutral)}
+.pill.factor{background:var(--primary-50);color:var(--primary-ink);border:1px solid var(--primary-100)}
+.pill.etc{background:#F3F4F5;color:var(--muted);border:1px solid var(--line)}
+.filterbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 4px;color:var(--sub)}
+.group{margin-top:28px}
+.group-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.group-h h2{font-size:20px;display:flex;align-items:center;gap:8px}
+.group-h h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--neutral)}
+.group-h.threat h2{color:var(--threat)}
+.group-h.threat h2::before{background:var(--threat-line)}
+.group-h.opp h2{color:var(--opp)}
+.group-h.opp h2::before{background:var(--opp-line)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:0;box-shadow:0 1px 2px rgba(20,40,50,.03)}
+.item.threat{border-left:4px solid var(--threat-line)}
+.item.opp{border-left:4px solid var(--opp-line)}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.title{font-size:17px;font-weight:600;line-height:1.5;text-decoration:none;display:block;padding:2px 0;color:var(--ink);letter-spacing:-.02em}
+.title:hover{color:var(--primary-ink);text-decoration:underline;text-underline-offset:3px}
+.meta{color:var(--muted);font-size:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.meta .press{color:var(--ink);font-weight:600}
+.tier{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--muted)}
+.basis{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-2);font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.w{border-radius:6px;padding:0 7px;font-size:13px;font-weight:600}
+.w.t{background:var(--threat-bg);color:var(--threat)}
+.w.o{background:var(--opp-bg);color:var(--opp)}
+.w.f{background:#F3F4F5;color:var(--sub);font-weight:500}
+details.fold{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-top:12px}
+details.fold>summary{min-height:52px;padding:14px 16px;font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"펼치기 ▾";color:var(--muted);font-weight:500;font-size:14px}
+details.fold[open]>summary::after{content:"접기 ▴"}
+details.fold .list{padding:0 12px 12px}
+details.dup{margin-top:6px;font-size:14px}
+details.dup summary{cursor:pointer;color:var(--primary);min-height:32px;display:inline-flex;align-items:center;font-weight:500}
+details.dup ul{margin:4px 0 0;padding-left:18px;color:var(--sub)}
+details.dup li{padding:3px 0}
+
+/* 섹션 보기 */
+.flash{background:#fff;border:1px solid var(--line);border-top:4px solid var(--threat-line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.flash h2{font-size:16px;color:var(--threat);margin-bottom:8px}
+.flash ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.flash li a{text-decoration:none;font-weight:600}
+.flash li a:hover{text-decoration:underline;color:var(--primary-ink)}
+.sec{margin-top:26px}
+.sec h2{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cnt{font-size:14px;color:var(--muted);font-weight:500}
+
+/* 스켈레톤 */
+.sk{background:linear-gradient(90deg,#ECEEEE 0,#F5F6F5 50%,#ECEEEE 100%);background-size:200% 100%;border-radius:var(--radius);animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.sk,.loadingbar{animation:none}}
+.loadingbar{height:4px;background:var(--grad);position:fixed;top:0;left:0;right:0;z-index:20;transform-origin:left;animation:lb 1.2s ease-in-out infinite}
+@keyframes lb{0%{transform:scaleX(.1)}50%{transform:scaleX(.7)}100%{transform:scaleX(.1)}}
+
+/* 설정 */
+.settings{padding-top:20px;padding-bottom:40px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:14px;box-shadow:0 1px 2px rgba(20,40,50,.03)}
+.panel h3{font-size:17px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.panel p.hint{margin:0 0 8px;color:var(--muted);font-size:14px}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 5px;color:var(--sub)}
+textarea.in,input.in{width:100%;border:1px solid #CDD3D7;border-radius:var(--radius-sm);padding:10px 12px;font-size:15px;background:#fff;min-height:44px;resize:vertical}
+textarea.in:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(0,169,221,.15)}
+textarea.in{min-height:66px}
+.toggle{display:flex;align-items:center;gap:10px;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--primary)}
+.savebar{position:sticky;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 0;margin-top:16px;z-index:5}
+.savebar .wrap{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1F2A30;color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;z-index:50;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.note{color:var(--muted);font-size:13.5px;padding:18px 0 0;margin-top:28px;border-top:1px solid var(--line)}
+
+/* 사이트 푸터 */
+.site-footer{background:#fff;border-top:1px solid var(--line);margin-top:20px}
+.site-footer::before{content:"";display:block;height:3px;background:var(--grad)}
+.site-footer .wrap{padding-top:24px;padding-bottom:calc(28px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.site-footer img{height:34px;width:auto;display:block}
+.site-footer .info{font-size:14px;color:var(--sub);line-height:1.8}
+.site-footer .info a{color:var(--primary-ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.site-footer .info a:hover{text-decoration:underline;text-underline-offset:3px}
+.site-footer .copy{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="loadingbar" class="loadingbar hidden" aria-hidden="true"></div>
+<header class="appbar">
+  <div class="wrap">
+    <a class="brand" href="#" id="homeLink" aria-label="언론동향알리미 처음 화면"><img src="assets/metislab-logo.jpg" alt="메티스경영연구소 Metis Lab" width="78" height="30"><span class="divider" aria-hidden="true"></span><span class="product">언론동향알리미</span></a>
+    <span class="tagline">PRESS INTELLIGENCE</span>
+  </div>
+</header>
+
+<!-- 화면 1: 기관 선택 -->
+<main id="screenPicker">
+ <section class="hero"><div class="wrap">
+  <span class="eyebrow">TPESTRE Press Briefing</span>
+  <h1>어느 기관의 언론 동향을 볼까요?</h1>
+  <p class="lead">청와대·국무총리실, 중앙행정기관 <span id="leadCentral">50</span>곳과 광역시도 <span id="leadRegion">16</span>곳 중 하나를 고르면 TPESTRE 7개 요인별로 기회와 위협을 나눠 브리핑합니다.</p>
+  <div class="factor-strip" aria-label="TPESTRE 7개 요인"><span><b>T</b>기술</span><span><b>P</b>정치</span><span><b>E</b>경제</span><span><b>S</b>사회</span><span><b>T</b>신뢰</span><span><b>R</b>규제</span><span><b>E</b>환경</span></div>
+  <label for="q" class="sr">기관명 또는 지역명 검색</label>
+  <input id="q" class="search" type="search" placeholder="기관명·지역명 검색 (예: 청와대, 행정안전부, 경기)" autocomplete="off">
+ </div></section>
+ <div class="picker wrap">
+  <div id="topWrap">
+    <div class="section-title">기본 기관</div>
+    <div id="topGrid" class="top-grid"></div>
+  </div>
+  <div id="recentWrap" class="hidden">
+    <div class="recent-head"><div class="section-title" id="recentTitle">최근 본 기관</div><button class="linkbtn" id="recentClear">모두 지우기</button></div>
+    <div id="recentGrid" class="grid"></div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="기관 구분">
+    <button class="tab" role="tab" id="tabCentral" aria-selected="true" data-type="central">중앙행정기관 <span id="cntCentral">50</span></button>
+    <button class="tab" role="tab" id="tabRegion" aria-selected="false" data-type="region">광역시도 <span id="cntRegion">16</span></button>
+  </div>
+  <div id="agencyGrid" class="grid" role="tabpanel"></div>
+  <p class="note"><span id="basisNote"></span>기사 제목과 언론사명은 구글 뉴스 RSS와 네이버 뉴스 검색 API에서 가져오며(네이버의 기사 요약문은 쓰지 않음), 기사 본문은 수집·요약하지 않습니다. 기회·위협 판정은 설정의 규칙 사전으로만 계산합니다. 내용 요약이 필요하면 브리핑 화면의 <b>[AI 요약 프롬프트]</b>로 오늘 최신 기사 목록을 담은 프롬프트를 만들어, 기관에서 허용한 생성형 AI에 붙여 넣어 쓸 수 있습니다.</p>
+ </div>
+</main>
+
+<!-- 화면 2·3: 브리핑 -->
+<div id="screenBrief" class="hidden">
+  <section class="head">
+    <div class="wrap">
+      <div class="head-top">
+        <div>
+          <div class="head-name"><img id="agEmb" class="emb hidden" alt=""><h1 class="agency-name" id="agName"></h1></div>
+          <div class="asof" id="asof">수집 전</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn" id="btnChange">기관 변경</button>
+          <button class="btn" id="btnSettings">설정</button>
+          <button class="btn" id="btnPrompt">AI 요약 프롬프트</button>
+          <button class="btn" id="btnNaver">네이버 API</button>
+          <button class="btn primary" id="btnCopy">브리핑 복사</button>
+        </div>
+      </div>
+      <div class="ctrls">
+      <div class="seg" role="group" aria-label="수집 기간" id="seg">
+        <button data-when="1h" aria-pressed="false">1시간</button>
+        <button data-when="6h" aria-pressed="false">6시간</button>
+        <button data-when="1d" aria-pressed="true">24시간</button>
+        <button data-when="7d" aria-pressed="false">7일</button>
+      </div>
+      <div class="srcsel" role="group" aria-label="수집 출처" id="srcSel">
+        <span class="lbl">출처</span>
+        <button class="srcbtn" data-src="google" aria-pressed="true">구글 뉴스</button>
+        <button class="srcbtn" data-src="naver" aria-pressed="true">네이버 뉴스</button>
+      </div>
+      </div>
+      <form class="newsearch" id="newsForm" role="search" autocomplete="off">
+        <label for="nq" class="sr">뉴스 검색</label>
+        <input id="nq" class="search" type="search" placeholder="뉴스 검색: 수집된 기사와 전체 뉴스에서 찾기">
+        <button class="btn primary" type="submit" id="nqGoogle" title="수집된 기사와, 선택한 출처(구글·네이버)의 전체 뉴스에서 찾습니다">검색</button>
+      </form>
+      <div class="nq-stat hidden" id="nqStat" role="status"></div>
+      <div class="extra hidden" id="extraBox"></div>
+      <div id="banner" class="banner hidden" role="status"></div>
+    </div>
+  </section>
+  <nav class="viewtabs" aria-label="보기 전환">
+    <div class="wrap">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="vtBrief" aria-selected="true">기회·위협 브리핑</button>
+        <button class="tab" role="tab" id="vtSections" aria-selected="false">섹션 보기</button>
+      </div>
+    </div>
+  </nav>
+  <main class="main wrap">
+    <div id="viewBrief"></div>
+    <div id="viewSections" class="hidden"></div>
+  </main>
+</div>
+
+<!-- 화면 4: 설정 -->
+<div id="screenSettings" class="hidden">
+  <section class="head"><div class="wrap">
+    <div class="head-top">
+      <div><h1 class="agency-name">설정</h1><div class="asof" id="setAgName"></div></div>
+      <div class="head-actions"><button class="btn" id="btnBack">← 브리핑으로</button></div>
+    </div>
+  </div></section>
+  <main class="settings wrap" id="settingsBody"></main>
+  <div class="savebar"><div class="wrap">
+    <button class="btn" id="btnResetKw">기관 기본값 복원</button>
+    <button class="btn" id="btnResetDict">사전 기본값 복원</button>
+    <button class="btn primary" id="btnSave">저장 및 적용</button>
+  </div></div>
+</div>
+
+<footer class="site-footer" id="siteFooter">
+  <div class="wrap">
+    <img src="assets/metislab-logo.jpg" alt="메티스경영연구소 Metis Lab" width="88" height="34" loading="lazy">
+    <div class="info">언론동향알리미 · 메티스경영연구소<br>문의 <a href="mailto:ceo@metislab.co.kr">ceo@metislab.co.kr</a> · <button class="linkbtn" id="footNaver" type="button">네이버 API 키 설정</button></div>
+    <div class="copy">© 2026 Metis Lab. All rights reserved.</div>
+  </div>
+</footer>
+
+<dialog id="promptDlg" aria-labelledby="pdTitle">
+  <form method="dialog" class="pd">
+    <div class="pd-head"><div><span class="eyebrow">Prompt Builder</span><h2 id="pdTitle">AI 요약 프롬프트 만들기</h2></div>
+      <button class="btn" value="close" aria-label="닫기">닫기</button></div>
+    <p class="pd-lead">오늘 수집한 최신 기사 제목·언론사·판정을 담아, 생성형 AI가 요약 보고서를 쓰도록 하는 프롬프트를 만듭니다. 이 앱은 AI를 직접 호출하지 않습니다. 복사한 뒤 기관에서 허용한 AI 서비스에 붙여 넣으세요.</p>
+    <div class="pd-grid">
+      <fieldset><legend>용도</legend>
+        <label><input type="radio" name="pdPurpose" value="boss" checked> 기관장 아침 보고</label>
+        <label><input type="radio" name="pdPurpose" value="pr"> 공보 대응 메모</label>
+        <label><input type="radio" name="pdPurpose" value="daily"> 일일 동향 요약</label>
+      </fieldset>
+      <fieldset><legend>담을 기사</legend>
+        <label><input type="radio" name="pdScope" value="to" checked> 위협 + 기회</label>
+        <label><input type="radio" name="pdScope" value="t"> 위협만</label>
+        <label><input type="radio" name="pdScope" value="all"> 중립 포함 전체</label>
+      </fieldset>
+      <fieldset><legend>기사 수 (최신순)</legend>
+        <label><input type="radio" name="pdMax" value="20"> 20건</label>
+        <label><input type="radio" name="pdMax" value="40" checked> 40건</label>
+        <label><input type="radio" name="pdMax" value="80"> 80건</label>
+      </fieldset>
+      <fieldset><legend>분량</legend>
+        <label><input type="radio" name="pdLen" value="short"> A4 반 쪽</label>
+        <label><input type="radio" name="pdLen" value="one" checked> A4 1쪽</label>
+        <label><input type="radio" name="pdLen" value="two"> A4 2쪽</label>
+      </fieldset>
+    </div>
+    <label class="f" for="pdExtra">추가 요청 (선택)</label>
+    <input class="in" id="pdExtra" placeholder="예: 국회 관련 기사는 따로 묶어 주세요">
+    <label class="toggle"><input type="checkbox" id="pdLinks"> 원문 링크 포함 (프롬프트가 길어지지만 AI 답변에서 출처를 바로 열 수 있음)</label>
+    <label class="f" for="pdOut">완성된 프롬프트 <span class="cnt" id="pdStat"></span></label>
+    <textarea class="in pd-out" id="pdOut" readonly></textarea>
+    <div class="pd-actions"><button class="btn primary" type="button" id="pdCopy">프롬프트 복사</button></div>
+  </form>
+</dialog>
+
+<dialog id="naverDlg" aria-labelledby="nkTitle">
+  <form method="dialog" class="pd" id="nkForm" autocomplete="off">
+    <div class="pd-head"><div><span class="eyebrow">Naver News API</span><h2 id="nkTitle">네이버 뉴스도 함께 볼까요?</h2></div>
+      <button class="btn" value="skip" type="submit" aria-label="닫기">닫기</button></div>
+    <p class="pd-lead">구글 뉴스는 키 없이 바로 쓸 수 있습니다. 네이버 뉴스까지 함께 모으려면 본인의 <b>네이버 검색 API 키</b>를 입력하세요. 검색 API는 하루 25,000회까지 호출할 수 있습니다. 발급처가 네이버 클라우드 플랫폼의 <b>NAVER API HUB</b>로 바뀌었습니다.</p>
+    <ol class="nk-steps">
+      <li><a href="https://console.ncloud.com/" target="_blank" rel="noopener noreferrer">네이버 클라우드 콘솔</a> → Services → Application Services → <b>NAVER API HUB</b>로 갑니다.</li>
+      <li>Application → <b>[Application 등록]</b>에서 API로 <b>검색</b>을 고르고 이름을 넣어 등록합니다.</li>
+      <li>등록한 Application의 <b>[인증 정보]</b>를 눌러 나온 <b>Client ID</b>와 <b>Client Secret</b>을 아래에 붙여 넣습니다.</li>
+    </ol>
+    <label class="f" for="nkId">Client ID</label>
+    <input class="in" id="nkId" spellcheck="false" autocapitalize="off" placeholder="인증 정보의 Client ID">
+    <label class="f" for="nkSecret">Client Secret</label>
+    <div class="nk-row"><input class="in" id="nkSecret" type="password" spellcheck="false" autocapitalize="off" placeholder="인증 정보의 Client Secret"><button class="btn" type="button" id="nkShow" aria-pressed="false">보기</button></div>
+    <label class="toggle"><input type="checkbox" id="nkRemember" checked> 이 브라우저에 저장 (끄면 창을 닫을 때 지워짐)</label>
+    <div class="nk-msg" id="nkMsg" role="status"></div>
+    <p class="nk-note">예전 네이버 개발자센터(developers.naver.com)에서 받은 키도 그대로 넣으면 자동으로 알아봅니다. 키는 이 브라우저에만 저장되고, 네이버 뉴스를 가져올 때 이 사이트의 수집 서버를 거쳐 네이버에만 전달됩니다. 서버는 키를 저장하거나 기록하지 않습니다. 공용 PC에서는 '이 브라우저에 저장'을 꺼 주세요.</p>
+    <div class="nk-actions">
+      <button class="btn left hidden" type="button" id="nkClear">저장된 키 지우기</button>
+      <label class="toggle" style="min-height:44px;font-size:14px"><input type="checkbox" id="nkNever"> 다시 묻지 않기</label>
+      <button class="btn" type="submit" value="skip">구글 뉴스만 쓰기</button>
+      <button class="btn primary" type="button" id="nkSave">확인하고 저장</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ===================== 상수·저장소 ===================== */
+const FACTORS = ['tech', 'pol', 'eco', 'soc', 'trust', 'reg', 'env'];
+const WHEN_LABEL = { '1h': '1시간', '6h': '6시간', '1d': '24시간', '7d': '7일' };
+const REFRESH_MS = 10 * 60 * 1000;
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('pta:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('pta:' + k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem('pta:' + k); } catch {} },
+};
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const S = {
+  agencies: [], byId: {}, defaultSignals: null, signals: null, press: null,
+  agency: null, when: LS.get('when', '1d'), view: 'brief', pickerType: 'central',
+  raw: null, lastOkAt: null, failedAt: null, loading: false, reqSeq: 0, ctrl: null,
+  sources: LS.get('sources', ['google', 'naver']), processed: null, factorFilter: null, wordFilter: null, query: '', extraKw: {}, timer: null,
+};
+
+/* ===================== 시간 표시 (KST) ===================== */
+const kstParts = (d) => Object.fromEntries(new Intl.DateTimeFormat('ko-KR', {
+  timeZone: 'Asia/Seoul', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+}).formatToParts(d).map((p) => [p.type, p.value]));
+function fmtFull(d) { const p = kstParts(d); return `${p.year}. ${p.month}. ${p.day}. ${p.hour}:${p.minute}`; }
+function fmtHM(d) { const p = kstParts(d); return `${p.hour}:${p.minute}`; }
+function fmtHMKo(d) { const p = kstParts(d); return `${p.hour}시 ${p.minute}분`; }
+function fmtShort(d) {
+  if (!d) return '시각 미상';
+  const p = kstParts(d), n = kstParts(new Date());
+  return (p.year === n.year && p.month === n.month && p.day === n.day) ? `${p.hour}:${p.minute}` : `${p.month}/${p.day} ${p.hour}:${p.minute}`;
+}
+
+/* ===================== 데이터 로드 ===================== */
+async function loadData() {
+  const [a, s, p] = await Promise.all(['data/agencies.json', 'data/signals.json', 'data/press-tier.json']
+    .map((u) => fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(u); return r.json(); })));
+  S.agencies = a.agencies;
+  S.agencies.forEach((x) => { S.byId[x.id] = x; });
+  $('#leadCentral').textContent = S.agencies.filter((x) => x.type === 'central').length;
+  $('#leadRegion').textContent = S.agencies.filter((x) => x.type === 'region').length;
+  S.basis = a.basis || '';
+  if (S.basis) $('#basisNote').textContent = `기관 목록: ${S.basis}. `;
+  S.defaultSignals = s;
+  S.signals = LS.get('signals', null) || structuredClone(s);
+  S.press = p;
+  try { S.emblems = (await fetch('data/emblems.json', { cache: 'no-cache' }).then((r) => r.json())).emblems || {}; } catch { S.emblems = {}; }
+  if (Object.keys(S.emblems).length) $('#basisNote').textContent += '시도 휘장: 위키미디어 공용(퍼블릭 도메인·CC0). ';
+}
+
+/* ===================== 키워드 구성 ===================== */
+function factorKeywords(ag) {
+  const o = LS.get('kw:' + ag.id, null);
+  return o && o.factors ? o.factors : ag.factors;
+}
+function baseKeywords(ag) {
+  const o = LS.get('kw:' + ag.id, null);
+  return o && o.base ? o.base : ag.base;
+}
+function allKeywords(ag) {
+  const f = factorKeywords(ag);
+  const list = [...baseKeywords(ag), ...FACTORS.flatMap((k) => f[k] || []), ...ag.sections.flatMap((s) => s.keywords)];
+  return [...new Set(list.map((k) => k.trim()).filter(Boolean))];
+}
+
+/* ===================== 언론사 등급 ===================== */
+let tierIndex = null;
+function buildTierIndex() {
+  tierIndex = [];
+  for (const t of ['1', '2', '3']) for (const n of S.press[t]) tierIndex.push([n.replace(/\s/g, '').toLowerCase(), Number(t)]);
+  tierIndex.sort((a, b) => b[0].length - a[0].length);
+}
+function pressTier(press) {
+  if (!tierIndex) buildTierIndex();
+  const p = String(press || '').replace(/\s/g, '').toLowerCase();
+  for (const [n, t] of tierIndex) if (p === n) return t;
+  for (const [n, t] of tierIndex) if (p.startsWith(n)) return t;
+  return 4;
+}
+function tierWeight(t) {
+  if (t === 3 && S.agency?.type === 'region') return S.press.regionTier3Weight || S.press.weights['2'];
+  return S.press.weights[String(t)];
+}
+
+/* ===================== 규칙 사전 판정 (LLM 미사용) ===================== */
+function hits(title, words) { return (words || []).filter((w) => w && title.includes(w)); }
+function classify(title) {
+  const sig = S.signals, c = sig._common;
+  const factors = [], factorWords = {};
+  for (const k of FACTORS) {
+    const m = hits(title, sig[k].match);
+    if (m.length) { factors.push(k); factorWords[k] = m; }
+  }
+  // 제외 구문(예: '우수사례' 속 '수사', '피해 없어' 속 '피해')을 지운 제목으로 기회·위협어를 센다
+  const t2 = (c.ignore || []).filter(Boolean).reduce((s, w) => s.split(w).join(' '), title);
+  title = t2;
+  // 단어별 최고 가중치만 1회 반영
+  const threat = new Map(), opp = new Map();
+  for (const k of factors) {
+    hits(title, sig[k].threat).forEach((w) => threat.set(w, Math.max(threat.get(w) || 0, 1)));
+    hits(title, sig[k].opportunity).forEach((w) => opp.set(w, Math.max(opp.get(w) || 0, 1)));
+  }
+  hits(title, c.threat).forEach((w) => threat.set(w, Math.max(threat.get(w) || 0, c.threatWeight ?? 2)));
+  hits(title, c.opportunity).forEach((w) => opp.set(w, Math.max(opp.get(w) || 0, c.opportunityWeight ?? 1)));
+  const ts = [...threat.values()].reduce((a, b) => a + b, 0);
+  const os = [...opp.values()].reduce((a, b) => a + b, 0);
+  let verdict = 'neutral';
+  if (ts > os) verdict = 'threat'; else if (os > ts) verdict = 'opp';
+  if (!threat.size && !opp.size) verdict = 'neutral';
+  return {
+    factors, factorWords, verdict, threatScore: ts, oppScore: os,
+    matchedWords: [...[...threat.keys()].map((w) => ({ w, t: 'threat' })), ...[...opp.keys()].map((w) => ({ w, t: 'opp' }))],
+  };
+}
+
+/* ===================== 가공: 병합·중복 묶음·정렬 ===================== */
+function normKey(title) {
+  return title.replace(/\[[^\]]*\]|【[^】]*】|<[^>]*>/g, '').replace(/[^0-9A-Za-z가-힣]/g, '').slice(0, 20);
+}
+/* ===================== 워드 클라우드: 제목 단어 추출 (규칙 기반) ===================== */
+const STOPWORDS = new Set(('기자 뉴스 오늘 내일 어제 지난 관련 위해 대해 통해 위한 대한 올해 내년 작년 이번 속보 단독 종합 포토 사진 영상 '
+  + '개최 진행 참석 실시 운영 확인 발표 추진 계획 있다 없다 했다 한다 밝혀 밝혔다 나선다 나서 가진 열어 열린 열려 앞두고 따른 따라 '
+  + '이후 당시 이상 이하 현장 모두 함께 다시 가장 최근 지역 우리 이날 하는 되는 위한 있는 없는 같은 이어 대상 주요 전국 '
+  + '만원 억원 조원 천만원 시간 오전 오후 기준 경우 방안 마련 강조 당부 요청 제공 추가 일부 전체 각종 기관 정부').split(' '));
+// 조사로 끝나지만 명사인 단어는 자르지 않는다
+const KEEP_END = ['물가','증가','평가','국가','전문가','허가','참가','휴가','유가','주가','단가','원가','부가','대가','차이','사이','아이','나이','어린이',
+  '제도','정도','속도','태도','지도','강도','시도','수도','용도','한도','온도','밀도','인도','보도','주도','회의','합의','협의','논의','건의','정의','주의',
+  '동의','심의','강의','결의','문의','창의','도로','경로','활로','진로','통로','항로','철로','결과','효과','성과','부과','통과','초과','학과','사과',
+  '마을','불만','미만','비만','방만','이면','측면','정면','전면','국민','시민','도민','주민','농민','어민','구민','군민'];
+const PARTICLE = /(으로서|으로써|으로|에서|에게|까지|부터|이라며|라며|이라고|라고|에는|에도|과의|와의|이며|이나|에선|은|는|이|가|을|를|에|의|도|로|와|과|만|및)$/;
+function agencyStop(ag) {
+  const set = new Set();
+  [ag.name, ag.alias, ...(ag.base || [])].forEach((n) => {
+    if (!n) return;
+    set.add(n);
+    set.add(n.replace(/(특별자치시|특별자치도|통합특별시|특별시|광역시)$/, ''));
+    set.add(n.replace(/[시도]$/, ''));
+  });
+  return set;
+}
+function tokenize(title, stop) {
+  const out = new Set();
+  const clean = title.replace(/\[[^\]]*\]|【[^】]*】|\([^)]*\)/g, ' ');
+  for (let w of clean.split(/[^0-9A-Za-z가-힣]+/)) {
+    if (!w) continue;
+    if (!KEEP_END.some((k) => w.endsWith(k))) {
+      const m = w.replace(PARTICLE, '');
+      if (m.length >= 2) w = m;
+    }
+    if (w.length < 2 || /^[0-9]+[가-힣]?$/.test(w) || /^[0-9]/.test(w) && w.length < 4) continue;
+    if (STOPWORDS.has(w) || stop.has(w)) continue;
+    out.add(w);
+  }
+  return [...out];
+}
+// 위협·기회 기사 제목만으로 클라우드를 만든다(중립 기사는 제외).
+// 색: 그 단어가 위협 기사 중에서 차지하는 비율과 기회 기사 중에서 차지하는 비율을 비교해 큰 쪽 색.
+// 개수가 많은 쪽에 묻히지 않도록 위협 쪽 단어와 기회 쪽 단어를 절반씩 고른다.
+function toneCloud(list, limit) {
+  const th = list.filter((g) => g.cls.verdict === 'threat'), op = list.filter((g) => g.cls.verdict === 'opp');
+  const T = th.length, O = op.length, m = new Map();
+  const add = (g, side) => g.tokens.forEach((w) => { const x = m.get(w) || { w, t: 0, o: 0 }; x[side]++; m.set(w, x); });
+  th.forEach((g) => add(g, 't')); op.forEach((g) => add(g, 'o'));
+  const all = [...m.values()].map((x) => {
+    const lean = (T ? x.t / T : 0) - (O ? x.o / O : 0);
+    x.tone = lean > 0 ? 't' : lean < 0 ? 'o' : 'n';
+    x.v = x.tone === 't' ? x.t : x.tone === 'o' ? x.o : x.t + x.o;
+    return x;
+  });
+  const by = (a, b) => b.v - a.v || (b.t + b.o) - (a.t + a.o) || a.w.localeCompare(b.w, 'ko');
+  const ts = all.filter((x) => x.tone === 't').sort(by), os = all.filter((x) => x.tone === 'o').sort(by), ns = all.filter((x) => x.tone === 'n').sort(by);
+  const half = Math.ceil(limit / 2);
+  let pick = [...ts.slice(0, half), ...os.slice(0, half)];
+  if (pick.length < limit) pick = pick.concat([...ts.slice(half), ...os.slice(half), ...ns].sort(by).slice(0, limit - pick.length));
+  return pick.slice(0, limit).sort(by);
+}
+// 클라우드는 자리만 만들어 두고, 화면 폭을 안 뒤 나선형으로 배치한다(layoutClouds)
+const WC = [];
+function cloudHtml(stats, minPx, maxPx, clickable) {
+  const id = WC.push({ stats, minPx, maxPx, clickable }) - 1;
+  return `<span class="wc" data-wc="${id}"></span>`;
+}
+function hashStr(w) { let h = 7; for (const c of w) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+const measureCtx = document.createElement('canvas').getContext('2d');
+function layoutCloud(el) {
+  const cfg = WC[el.dataset.wc]; if (!cfg) return;
+  const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return;
+  if (!cfg.stats.length) { el.innerHTML = '<span class="cloud-empty">위협·기회 기사가 없습니다</span>'; return; }
+  const vs = cfg.stats.map((x) => x.v), max = Math.max(...vs), min = Math.min(...vs);
+  const k = Math.min(1, Math.max(0.62, W / (cfg.clickable ? 720 : 230)));
+  const fs = (v) => k * (max === min ? (cfg.minPx + cfg.maxPx) / 2 : cfg.minPx + (cfg.maxPx - cfg.minPx) * Math.pow((v - min) / (max - min), 0.6));
+  const cx = W / 2, cy = H / 2, ratio = W / H, placed = [], out = [];
+  const hit = (r) => r.x < 2 || r.y < 2 || r.x + r.w > W - 2 || r.y + r.h > H - 2 || placed.some((p) => r.x < p.x + p.w && r.x + r.w > p.x && r.y < p.y + p.h && r.y + r.h > p.y);
+  cfg.stats.forEach((x, i) => {
+    const hs = hashStr(x.w);
+    let size = fs(x.v);
+    for (let attempt = 0; attempt < 3; attempt++, size *= 0.82) {
+      measureCtx.font = `700 ${size}px Paperlogy, "Malgun Gothic", sans-serif`;
+      const w = measureCtx.measureText(x.w).width + 2, h = size * 1.08;
+      const rot = i > 2 && hs % 8 === 0 && x.w.length <= 4 && w < H * 0.7;
+      const bw = rot ? h : w, bh = rot ? w : h;
+      let spot = null;
+      for (let t = 0; t < 140; t += 0.12) {
+        const r = 2.2 * t, px = cx + r * Math.cos(t + hs % 7) * ratio * 0.62, py = cy + r * Math.sin(t + hs % 7) * 0.62;
+        const rect = { x: px - bw / 2 - 1.5, y: py - bh / 2 - 1, w: bw + 3, h: bh + 2 };
+        if (!hit(rect)) { spot = { px, py, rect }; break; }
+      }
+      if (!spot) continue;
+      placed.push(spot.rect);
+      const shade = x.tone === 'n' ? '' : ` c${i < 3 ? 0 : hs % 3}`;
+      const st = `left:${(spot.px - w / 2).toFixed(1)}px;top:${(spot.py - h / 2).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;font-size:${size.toFixed(1)}px;line-height:${h.toFixed(1)}px${rot ? ';transform:rotate(-90deg)' : ''}`;
+      const label = x.tone === 't' ? '위협 쪽' : x.tone === 'o' ? '기회 쪽' : '양쪽 비슷';
+      const tip = `${x.w}: 위협 기사 ${x.t}건 · 기회 기사 ${x.o}건 · ${label}`;
+      out.push(cfg.clickable
+        ? `<button class="wd ${x.tone}${shade}" data-word="${esc(x.w)}" style="${st}" title="${esc(tip)}" aria-label="${esc(tip)}" aria-pressed="${S.wordFilter === x.w}">${esc(x.w)}</button>`
+        : `<span class="wd ${x.tone}${shade}" style="${st}" title="${esc(tip)}">${esc(x.w)}</span>`);
+      break;
+    }
+  });
+  el.innerHTML = out.join('');
+}
+function layoutClouds() { document.querySelectorAll('.wc[data-wc]').forEach(layoutCloud); }
+let wcTimer;
+window.addEventListener('resize', () => { clearTimeout(wcTimer); wcTimer = setTimeout(layoutClouds, 150); });
+if (document.fonts) document.fonts.ready.then(layoutClouds);
+
+function process() {
+  if (!S.raw) { S.processed = null; return; }
+  const ag = S.agency;
+  const hide4 = LS.get('hideTier4', false);
+  // 1) guid·link 단위로 병합(키워드 합집합)
+  const byId = new Map();
+  for (const it of S.raw.items) {
+    const id = it.guid || it.link;
+    const ex = byId.get(id);
+    if (ex) { ex.keywords.add(it.keyword); continue; }
+    let title = it.title;
+    if (it.press && title.endsWith(' - ' + it.press)) title = title.slice(0, -(it.press.length + 3));
+    const d = it.pubDate ? new Date(it.pubDate) : null;
+    const tier = pressTier(it.press);
+    byId.set(id, { ...it, title, date: d, tier, keywords: new Set([it.keyword]) });
+  }
+  let arts = [...byId.values()];
+  if (hide4) arts = arts.filter((a) => a.tier < 4);
+  // 2) 제목 앞 20자 기준 중복 묶음: 가장 이른 기사가 대표
+  arts.sort((a, b) => (a.date?.getTime() ?? Infinity) - (b.date?.getTime() ?? Infinity));
+  const stop = agencyStop(ag);
+  const groups = new Map();
+  for (const a of arts) {
+    const k = normKey(a.title) || a.link;
+    const g = groups.get(k);
+    if (g) { g.dups.push(a); a.keywords.forEach((x) => g.keywords.add(x)); }
+    else groups.set(k, { ...a, keywords: new Set(a.keywords), dups: [] });
+  }
+  const excl = (ag.exclude || []).filter(Boolean);
+  const out = { threat: [], opp: [], neutral: [], irrelevant: [], all: [], found: { threat: [], opp: [], neutral: [] } };
+  const agKw = new Set(allKeywords(ag));
+  for (const g of groups.values()) {
+    g.cls = classify(g.title);
+    g.tokens = tokenize(g.title, stop);
+    const best = Math.max(tierWeight(g.tier), ...g.dups.map((d) => tierWeight(d.tier)));
+    g.score = best + g.dups.length * 0.5;
+    const fm = g.title.match(/[\[【(<]\s*(단독|속보|긴급)\s*[\]】)>]|^(단독|속보)[\s:]/);
+    g.flash = fm ? (fm[1] || fm[2]) : null;
+    // 뉴스 검색으로만 찾은 기사(기관 수집 키워드와 무관)는 브리핑 집계에 넣지 않고, 검색 중일 때만 보여 준다
+    if (![...g.keywords].some((k) => agKw.has(k))) { out.found[g.cls.verdict].push(g); continue; }
+    if (excl.some((w) => g.title.includes(w))) { out.irrelevant.push(g); continue; }
+    out.all.push(g);
+    out[g.cls.verdict].push(g);
+  }
+  const sorter = (a, b) => b.score - a.score || (b.date?.getTime() || 0) - (a.date?.getTime() || 0);
+  ['threat', 'opp', 'neutral', 'irrelevant', 'all'].forEach((k) => out[k].sort(sorter));
+  ['threat', 'opp', 'neutral'].forEach((k) => out.found[k].sort(sorter));
+  // 요인별 집계
+  out.byFactor = {};
+  for (const k of [...FACTORS, 'etc']) out.byFactor[k] = { threat: [], opp: [], neutral: [] };
+  for (const g of out.all) {
+    const fs = g.cls.factors.length ? g.cls.factors : ['etc'];
+    fs.forEach((f) => out.byFactor[f][g.cls.verdict].push(g));
+  }
+  S.processed = out;
+}
+
+/* ===================== 수집 ===================== */
+async function refresh(manual) {
+  if (!S.agency) return;
+  const seq = ++S.reqSeq;
+  if (S.ctrl) S.ctrl.abort();
+  S.ctrl = new AbortController();
+  S.loading = true; renderStatus(); if (!S.raw) renderBrief();
+  try {
+    const res = await fetch('/api/news', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: S.ctrl.signal,
+      body: JSON.stringify({ keywords: [...allKeywords(S.agency), ...(S.extraKw[S.agency.id] || [])], when: S.when, sources: S.sources, ...naverBody() }),
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (seq !== S.reqSeq) return;
+    if (!Array.isArray(data.items)) throw new Error('형식 오류');
+    S.raw = data; S.lastOkAt = new Date(data.fetchedAt || Date.now()); S.failedAt = null;
+    S.lastKey = S.agency.id + '|' + S.when;
+    process();
+  } catch (e) {
+    if (e.name === 'AbortError' || seq !== S.reqSeq) return;
+    S.failedAt = new Date();
+    console.warn('갱신 실패', e);
+  } finally {
+    if (seq === S.reqSeq) { S.loading = false; renderAll(); }
+  }
+}
+function startTimer() {
+  stopTimer();
+  if (document.visibilityState !== 'visible' || !S.agency) return;
+  S.timer = setInterval(() => refresh(), REFRESH_MS);
+}
+function stopTimer() { if (S.timer) { clearInterval(S.timer); S.timer = null; } }
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    if (S.agency && S.lastOkAt && Date.now() - S.lastOkAt.getTime() > REFRESH_MS) refresh();
+    startTimer();
+  } else stopTimer();
+});
+
+/* ===================== 렌더: 화면 1 ===================== */
+function embSrc(a) { const e = S.emblems && S.emblems[a.id]; return e ? 'assets/emblems/' + e.file : ''; }
+function cardHtml(a) {
+  const src = embSrc(a);
+  const txt = `<span class="nm">${esc(a.name)}</span>${a.alias !== a.name ? `<span class="al">${esc(a.alias)}</span>` : ''}`;
+  return src
+    ? `<button class="card has-emb" data-id="${a.id}"><span class="emb-box"><img class="emb" src="${src}" alt="" loading="lazy"></span><span class="txt">${txt}</span></button>`
+    : `<button class="card" data-id="${a.id}">${txt}</button>`;
+}
+function renderPicker() {
+  const q = $('#q').value.trim().replace(/\s/g, '');
+  const match = (a) => !q || (a.name + a.alias + a.id).replace(/\s/g, '').toLowerCase().includes(q.toLowerCase());
+  const type = S.pickerType;
+  $('#tabCentral').setAttribute('aria-selected', type === 'central');
+  $('#tabRegion').setAttribute('aria-selected', type === 'region');
+  const tops = S.agencies.filter((a) => a.type === 'top' && match(a));
+  $('#topWrap').classList.toggle('hidden', !tops.length);
+  $('#topGrid').innerHTML = tops.map((a) => `<button class="card feat" data-id="${a.id}"><span class="tag">${esc(a.sections[0].label)}</span><span class="nm">${esc(a.name)}</span>${a.alias !== a.name ? `<span class="al">${esc(a.alias)}</span>` : ''}</button>`).join('');
+  const c = S.agencies.filter((a) => a.type === 'central' && match(a));
+  const r = S.agencies.filter((a) => a.type === 'region' && match(a));
+  $('#cntCentral').textContent = c.length; $('#cntRegion').textContent = r.length;
+  const list = type === 'central' ? c : r;
+  $('#agencyGrid').innerHTML = list.length ? list.map(cardHtml).join('') : `<div class="empty" style="grid-column:1/-1">'${esc($('#q').value)}'에 맞는 기관이 없습니다.${(type === 'central' ? r : c).length ? ' 다른 탭을 확인해 보세요.' : ''}</div>`;
+  const recent = LS.get('recent', []).map((id) => S.byId[id]).filter(Boolean);
+  $('#recentWrap').classList.toggle('hidden', !recent.length || !!q);
+  $('#recentGrid').innerHTML = recent.map((a) => `<div class="recent-item">${cardHtml(a)}<button class="rm" data-rm="${a.id}" aria-label="${esc(a.name)} 최근 본 기관에서 삭제" title="삭제">×</button></div>`).join('');
+}
+
+/* ===================== 렌더: 공통 기사 ===================== */
+function factorPill(k) {
+  if (k === 'etc') return `<span class="pill etc">기타</span>`;
+  const f = S.signals[k];
+  return `<span class="pill factor"><b>${esc(f.code)}</b> ${esc(f.label)}</span>`;
+}
+const VERDICT = { threat: ['threat', '위협'], opp: ['opp', '기회'], neutral: ['neutral', '중립'] };
+function srcBadge(g) {
+  const all = new Set([g.source, ...g.dups.map((d) => d.source)].filter(Boolean));
+  return [...all].map((x) => x === 'naver' ? '<span class="src naver">네이버</span>' : '<span class="src">구글</span>').join('');
+}
+function itemHtml(g, opts = {}) {
+  const v = VERDICT[g.cls.verdict];
+  const fs = g.cls.factors.length ? g.cls.factors : ['etc'];
+  const words = g.cls.matchedWords.map((m) => `<span class="w ${m.t === 'threat' ? 't' : 'o'}">${esc(m.w)}</span>`).join('');
+  const fw = Object.entries(g.cls.factorWords).map(([k, ws]) => `<span class="w f">${esc(S.signals[k].code)}·${esc(ws.join(', '))}</span>`).join('');
+  const dups = g.dups.length ? `<details class="dup"><summary>같은 내용 ${g.dups.length}건</summary><ul>${g.dups.map((d) =>
+    `<li><a href="${esc(d.link)}" target="_blank" rel="noopener noreferrer">${esc(d.press)}</a> · ${esc(fmtShort(d.date))} · ${d.source === 'naver' ? '네이버' : '구글'}</li>`).join('')}</ul></details>` : '';
+  return `<li class="item ${v[0]}">
+    <div class="badges">${fs.map(factorPill).join('')}<span class="pill ${v[0]}">${v[1]}</span>${g.flash ? `<span class="pill threat">${g.flash}</span>` : ''}</div>
+    <a class="title" href="${esc(g.link)}" target="_blank" rel="noopener noreferrer">${hl(g.title)}</a>
+    <div class="meta"><span class="press">${esc(g.press)}</span><span class="tier">${g.tier}등급</span><span>${esc(fmtShort(g.date))}</span>${srcBadge(g)}</div>
+    <div class="basis">판정 근거: ${words || '<span class="w f">근거 단어 없음 → 중립</span>'}${opts.noFactor ? '' : `<span style="margin-left:4px">요인 근거:</span>${fw || '<span class="w f">해당 없음</span>'}`}</div>
+    ${dups}</li>`;
+}
+function skeleton() {
+  return `<div class="sk" style="height:52px"></div><div class="factors">${'<div class="sk" style="height:120px"></div>'.repeat(8)}</div>${'<div class="sk" style="height:84px;margin-top:8px"></div>'.repeat(5)}`;
+}
+
+/* ===================== 렌더: 화면 2 브리핑 ===================== */
+function summaryText(P) {
+  const t = P.threat.length, o = P.opp.length, n = P.neutral.length;
+  let top = null;
+  for (const k of FACTORS) { const c = P.byFactor[k].threat.length; if (c && (!top || c > top[1])) top = [k, c]; }
+  const tail = top ? `위협이 가장 많은 요인은 ${S.signals[top[0]].label}(${S.signals[top[0]].code}) ${top[1]}건입니다.` : '위협으로 판정된 기사가 없습니다.';
+  return `위협 ${t}건, 기회 ${o}건, 중립 ${n}건. ${tail}`;
+}
+/* ===================== 뉴스 검색 ===================== */
+const qTerms = () => S.query.toLowerCase().split(/\s+/).filter(Boolean);
+function matchQuery(g) {
+  const ts = qTerms(); if (!ts.length) return true;
+  if (g.keywords && g.keywords.has(S.query)) return true; // 이 검색어로 더 모은 기사
+  const hay = (g.title + ' ' + g.press + ' ' + g.dups.map((d) => d.press).join(' ')).toLowerCase();
+  return ts.every((t) => hay.includes(t));
+}
+function hl(text) {
+  const ts = qTerms(); let h = esc(text);
+  if (!ts.length) return h;
+  const re = new RegExp('(' + ts.map((t) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+  return h.replace(re, '<mark>$1</mark>');
+}
+function renderExtra() {
+  const list = S.agency ? (S.extraKw[S.agency.id] || []) : [];
+  const box = $('#extraBox');
+  box.classList.toggle('hidden', !list.length);
+  box.innerHTML = list.length ? `전체 뉴스에서 찾은 검색어: ${list.map((k) => `<span class="chip">${esc(k)}<button type="button" data-rmkw="${esc(k)}" aria-label="추가 검색어 ${esc(k)} 빼기">×</button></span>`).join('')}` : '';
+}
+// 검색어를 수집된 기사에서 바로 찾고, 잠시 뒤 선택한 출처의 전체 뉴스에서도 찾아 합친다(키워드 1개당 요청 1건)
+let qTimer, outTimer, outSeq = 0;
+const searched = new Set(); // 기관|기간|출처|검색어
+function nqStat(text) { const el = $('#nqStat'); el.textContent = text || ''; el.classList.toggle('hidden', !text); }
+async function searchOutside(q) {
+  if (!S.agency || !S.raw || q.length < 2 || /\sOR\s/i.test(q)) return;
+  const ag = S.agency, key = [ag.id, S.when, S.sources.join('+'), q].join('|');
+  if (allKeywords(ag).includes(q) || (searched.has(key) && (S.extraKw[ag.id] || []).includes(q))) { nqStat(`'${q}': 수집된 기사와 전체 뉴스에서 찾은 결과입니다.`); return; }
+  const seq = ++outSeq;
+  nqStat(`'${q}': 전체 뉴스에서도 찾는 중입니다…`);
+  try {
+    const res = await fetch('/api/news', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ keywords: [q], when: S.when, sources: S.sources, ...naverBody() }) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (S.agency !== ag || !S.raw) return;
+    const cnt = () => (S.processed ? S.processed.all.length + S.processed.irrelevant.length + ['threat', 'opp', 'neutral'].reduce((n, k) => n + S.processed.found[k].length, 0) : 0);
+    const before = cnt();
+    S.raw.items.push(...(data.items || []));
+    searched.add(key);
+    S.extraKw[ag.id] = [...(S.extraKw[ag.id] || []).filter((k) => k !== q), q].slice(-5); // 자동 갱신 때도 유지(최근 5개)
+    process(); renderExtra();
+    const added = cnt() - before;
+    if (seq === outSeq) nqStat(`'${q}': 전체 뉴스에서 ${(data.items || []).length}건을 찾아 새 기사 ${added}건을 더했습니다.`);
+    renderAll();
+  } catch (e) {
+    if (seq === outSeq) nqStat(`'${q}': 전체 뉴스 검색에 실패했습니다. 수집된 기사에서 찾은 결과만 보여 드립니다.`);
+  }
+}
+$('#nq').addEventListener('input', () => {
+  clearTimeout(qTimer); clearTimeout(outTimer);
+  qTimer = setTimeout(() => { S.query = $('#nq').value.trim().replace(/\s+/g, ' '); if (!S.query) nqStat(''); renderAll(); }, 150);
+  outTimer = setTimeout(() => { const q = $('#nq').value.trim().replace(/\s+/g, ' '); if (q) searchOutside(q); }, 900);
+});
+$('#newsForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  clearTimeout(qTimer); clearTimeout(outTimer);
+  const q = $('#nq').value.trim().replace(/\s+/g, ' ');
+  if (!q) { $('#nq').focus(); return; }
+  if (/\sOR\s/i.test(q)) { toast('OR 연산자는 쓸 수 없습니다. 검색어를 하나씩 넣어 주세요.'); return; }
+  if (q.length < 2) { toast('검색어를 두 글자 이상 넣어 주세요.'); return; }
+  S.query = q; renderAll(); searchOutside(q);
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-rmkw]'); if (!b) return;
+  const id = S.agency.id; S.extraKw[id] = (S.extraKw[id] || []).filter((k) => k !== b.dataset.rmkw);
+  if (S.query === b.dataset.rmkw) { S.query = ''; $('#nq').value = ''; nqStat(''); }
+  [...searched].filter((k) => k.endsWith('|' + b.dataset.rmkw)).forEach((k) => searched.delete(k));
+  renderExtra(); refresh(true);
+});
+
+function renderBrief() {
+  const el = $('#viewBrief');
+  WC.length = 0;
+  const P = S.processed;
+  if (!P) { el.innerHTML = S.loading ? skeleton() : `<div class="empty">아직 수집된 기사가 없습니다.</div>`; return; }
+  const F = S.factorFilter;
+  const W = S.wordFilter;
+  const flt = (arr) => arr.filter((g) => (!F || (g.cls.factors.length ? g.cls.factors : ['etc']).includes(F)) && (!W || g.tokens.includes(W)) && matchQuery(g));
+  // 요인 카드: 그 요인의 최신 기사 3건(발행 시각 순)
+  const latest = (b) => {
+    const list = [...b.threat, ...b.opp, ...b.neutral].sort((x, y) => (y.date?.getTime() || 0) - (x.date?.getTime() || 0)).slice(0, 3);
+    if (!list.length) return '<div class="latest-empty">해당 기사가 없습니다</div>';
+    const now = Date.now();
+    return `<ul class="latest">${list.map((g) => {
+      const fresh = g.date && now - g.date.getTime() < 60 * 60 * 1000;
+      const v = VERDICT[g.cls.verdict];
+      return `<li><a href="${esc(g.link)}" target="_blank" rel="noopener noreferrer" title="${esc(g.title)}"><span class="dot ${v[0]}" aria-label="${v[1]}"></span><span class="lt">${hl(g.title)}</span><span class="lm">${fresh ? '<span class="new">NEW</span>' : ''}${esc(fmtShort(g.date))} · ${esc(g.press)}</span></a></li>`;
+    }).join('')}</ul>`;
+  };
+  const cards = FACTORS.map((k) => {
+    const b = P.byFactor[k], f = S.signals[k];
+    return `<div class="fcard ${b.threat.length ? 'has-threat' : ''} ${F === k ? 'on' : ''}">
+      <button class="fhead" data-factor="${k}" aria-pressed="${F === k}" title="${esc(f.label)} 요인 기사만 보기">
+        <span class="fh"><span class="code">${esc(f.code)}</span>${esc(f.label)}</span>
+        <span class="counts"><span class="pill threat">위협 ${b.threat.length}</span><span class="pill opp">기회 ${b.opp.length}</span></span>
+      </button>
+      ${latest(b)}</div>`;
+  }).join('');
+  const etc = P.byFactor.etc;
+  const etcN = etc.threat.length + etc.opp.length + etc.neutral.length;
+  const etcCard = `<div class="fcard ${F === 'etc' ? 'on' : ''}">
+    <button class="fhead" data-factor="etc" aria-pressed="${F === 'etc'}" title="어느 요인에도 해당하지 않은 기사만 보기">
+      <span class="fh"><span class="code" style="background:#9ca3af">·</span>기타</span>
+      <span class="counts"><span class="pill neutral">${etcN}건</span></span>
+    </button>
+    ${latest(etc)}</div>`;
+  const withFound = (k) => (S.query ? P[k].concat(P.found[k]) : P[k]);
+  const th = flt(withFound('threat')), op = flt(withFound('opp')), ne = flt(withFound('neutral'));
+  const fname = F ? (F === 'etc' ? '기타' : `${S.signals[F].label}(${S.signals[F].code})`) : '';
+  el.innerHTML = `
+    <div class="summary"><span class="k">BRIEFING SUMMARY</span>${esc(summaryText(P))}</div>
+    <section class="cloud-panel" aria-labelledby="cloudTitle">
+      <div class="ch"><h2 id="cloudTitle">키워드 클라우드</h2>
+        <div class="legend"><span><i style="background:var(--threat-line)"></i>위협 요인</span><span><i style="background:var(--opp-line)"></i>기회 요인</span></div></div>
+      <div class="cloud">${cloudHtml(toneCloud(P.all, 50), 13, 58, true)}</div>
+      <p class="cloud-help">위협·기회로 판정된 기사 제목에서 뽑은 단어입니다. 주황은 위협 기사, 초록은 기회 기사에서 상대적으로 더 많이 나온 단어이고 글자가 클수록 많이 나왔습니다. 단어를 누르면 해당 기사만 봅니다.</p>
+    </section>
+    <div class="factors">${cards}${etcCard}</div>
+    ${F || W || S.query ? `<div class="filterbar">필터: ${S.query ? `<span class="pill factor">검색 '${esc(S.query)}' ${th.length + op.length + ne.length}건</span>` : ''}${F ? `<span class="pill factor">요인 ${esc(fname)}</span>` : ''}${W ? `<span class="pill factor">단어 '${esc(W)}'</span>` : ''}<button class="btn" id="clearFilter">전체 보기</button></div>` : ''}
+    <section class="group" id="grpThreat"><div class="group-h threat"><h2>위협 요인</h2><span class="cnt">${th.length}건</span></div>
+      ${th.length ? `<ul class="list">${th.map((g) => itemHtml(g)).join('')}</ul>` : '<div class="empty">위협으로 판정된 기사가 없습니다.</div>'}</section>
+    <section class="group" id="grpOpp"><div class="group-h opp"><h2>기회 요인</h2><span class="cnt">${op.length}건</span></div>
+      ${op.length ? `<ul class="list">${op.map((g) => itemHtml(g)).join('')}</ul>` : '<div class="empty">기회로 판정된 기사가 없습니다.</div>'}</section>
+    <details class="fold" id="grpNeutral"><summary>중립 기사 ${ne.length}건</summary><ul class="list">${ne.map((g) => itemHtml(g)).join('')}</ul></details>
+    ${P.irrelevant.length ? `<details class="fold"><summary>무관 기사 숨김 ${P.irrelevant.length}건</summary><ul class="list">${P.irrelevant.map((g) => itemHtml(g)).join('')}</ul></details>` : ''}
+    <p class="note">판정은 설정 화면의 규칙 사전(요인별 기회어·위협어, 공통 위협어 가중치 ${S.signals._common.threatWeight}, 공통 기회어 가중치 ${S.signals._common.opportunityWeight})으로만 계산합니다. 근거 단어가 없으면 중립입니다. 수집 키워드 ${allKeywords(S.agency).length}개, 원문 링크는 구글 뉴스 기사는 구글을 거쳐, 네이버 뉴스 기사는 언론사 원문으로 바로 연결됩니다. 같은 기사가 두 출처에 모두 있으면 하나로 묶습니다.</p>`;
+  layoutClouds();
+}
+
+/* ===================== 렌더: 화면 3 섹션 ===================== */
+function renderSections() {
+  const el = $('#viewSections');
+  const P = S.processed;
+  if (!P) { el.innerHTML = S.loading ? skeleton() : `<div class="empty">아직 수집된 기사가 없습니다.</div>`; return; }
+  const flash = P.all.filter((g) => g.flash && matchQuery(g)).slice(0, 10);
+  const secs = S.agency.sections.map((s) => {
+    const kws = new Set(s.keywords);
+    const list = P.all.filter((g) => ([...g.keywords].some((k) => kws.has(k)) || s.match.some((w) => w && g.title.includes(w))) && matchQuery(g));
+    return `<section class="sec"><h2>${esc(s.label)} <span class="cnt">${list.length}건</span></h2>
+      ${list.length ? `<ul class="list">${list.slice(0, 15).map((g) => itemHtml(g, { noFactor: true })).join('')}</ul>${list.length > 15 ? `<details class="fold"><summary>나머지 ${list.length - 15}건</summary><ul class="list">${list.slice(15).map((g) => itemHtml(g, { noFactor: true })).join('')}</ul></details>` : ''}` : '<div class="empty">해당 기사가 없습니다.</div>'}</section>`;
+  }).join('');
+  const found = S.query ? [...P.found.threat, ...P.found.opp, ...P.found.neutral].filter(matchQuery) : [];
+  const foundSec = found.length ? `<section class="sec"><h2>전체 뉴스 검색 결과 <span class="cnt">${found.length}건</span></h2><ul class="list">${found.slice(0, 30).map((g) => itemHtml(g, { noFactor: true })).join('')}</ul></section>` : '';
+  el.innerHTML = `<div class="flash"><h2>단독·속보 ${flash.length}건</h2>${flash.length ? `<ul>${flash.map((g) =>
+    `<li><a href="${esc(g.link)}" target="_blank" rel="noopener noreferrer">${esc(g.title)}</a> <span class="meta" style="display:inline">${esc(g.press)} · ${esc(fmtShort(g.date))}</span></li>`).join('')}</ul>` : '<div class="cnt">현재 기간에 단독·속보 기사가 없습니다.</div>'}</div>${foundSec}${secs}`;
+}
+
+function renderStatus() {
+  $('#loadingbar').classList.toggle('hidden', !S.loading);
+  const b = $('#banner');
+  if (S.failedAt) {
+    b.className = 'banner err';
+    b.textContent = S.lastOkAt ? `갱신 실패, ${fmtHMKo(S.lastOkAt)} 기준 결과를 보여 드립니다.` : '수집에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+  } else if (S.loading && S.raw) {
+    b.className = 'banner info'; b.textContent = '최신 기사로 갱신하는 중입니다…';
+  } else if (S.raw?.naver === 'nokey' && S.sources.includes('naver')) {
+    b.className = 'banner info'; b.innerHTML = '네이버 API 키를 입력하지 않아 구글 뉴스만 모았습니다. <button class="linkbtn" type="button" data-open-naver>네이버 API 키 입력</button>';
+  } else if (S.raw?.naverError && S.raw.naverError.status === 401) {
+    b.className = 'banner info'; b.innerHTML = '네이버 API 키 인증에 실패해 네이버 기사를 모으지 못했습니다. <button class="linkbtn" type="button" data-open-naver>키 다시 입력</button>';
+  } else if (S.raw?.naverError && S.raw.naverError.status === 403) {
+    b.className = 'banner info'; b.textContent = '네이버 애플리케이션에 「검색」 API 사용 권한이 없어 네이버 기사를 모으지 못했습니다. NAVER API HUB의 Application 설정에서 검색 API를 추가해 주세요.';
+  } else if (S.raw?.failed?.length) {
+    b.className = 'banner info'; b.textContent = `키워드 ${S.raw.failed.length}개는 응답이 없어 제외했습니다: ${S.raw.failed.join(', ')}`;
+  } else b.className = 'banner hidden';
+  $('#asof').textContent = S.lastOkAt ? `${fmtFull(S.lastOkAt)} 기준 · 최근 ${WHEN_LABEL[S.when]}` : (S.loading ? '수집 중…' : '수집 전');
+  document.querySelectorAll('#seg button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.when === S.when));
+  document.querySelectorAll('#srcSel button').forEach((x) => {
+    x.setAttribute('aria-pressed', S.sources.includes(x.dataset.src));
+    x.setAttribute('aria-disabled', x.dataset.src === 'naver' && !naverKey());
+  });
+}
+function renderAll() {
+  renderStatus();
+  $('#vtBrief').setAttribute('aria-selected', S.view === 'brief');
+  $('#vtSections').setAttribute('aria-selected', S.view === 'sections');
+  $('#viewBrief').classList.toggle('hidden', S.view !== 'brief');
+  $('#viewSections').classList.toggle('hidden', S.view !== 'sections');
+  if (S.view === 'brief') renderBrief(); else renderSections();
+}
+
+/* ===================== 화면 4 설정 ===================== */
+const splitWords = (s) => [...new Set(s.split(/[,，\n]/).map((x) => x.trim()).filter(Boolean))];
+function renderSettings() {
+  const ag = S.agency, f = factorKeywords(ag), sig = S.signals;
+  $('#setAgName').textContent = `${ag.name} · 키워드는 이 기관에만, 사전은 모든 기관에 적용됩니다`;
+  const panels = FACTORS.map((k) => `
+    <div class="panel"><h3><span class="code">${esc(sig[k].code)}</span>${esc(sig[k].label)}</h3>
+      <label class="f" for="kw_${k}">수집 키워드 (쉼표 구분)</label>
+      <textarea class="in" id="kw_${k}">${esc((f[k] || []).join(', '))}</textarea>
+      <label class="f" for="m_${k}">요인 배정 단어(match)</label>
+      <textarea class="in" id="m_${k}">${esc(sig[k].match.join(', '))}</textarea>
+      <label class="f" for="o_${k}">기회어</label>
+      <textarea class="in" id="o_${k}">${esc(sig[k].opportunity.join(', '))}</textarea>
+      <label class="f" for="t_${k}">위협어</label>
+      <textarea class="in" id="t_${k}">${esc(sig[k].threat.join(', '))}</textarea>
+    </div>`).join('');
+  $('#settingsBody').innerHTML = `
+    <div class="panel"><h3>기관명 단독 키워드</h3><p class="hint">조합어만 쓰면 결과가 거의 나오지 않으므로 기관명 단독 키워드를 남겨 두세요. OR 연산자는 쓰지 않습니다(키워드 1개당 요청 1건).</p>
+      <textarea class="in" id="kw_base">${esc(baseKeywords(ag).join(', '))}</textarea></div>
+    <div class="panel"><h3>공통 사전 (모든 요인에 적용)</h3>
+      <label class="f" for="c_t">공통 위협어 (가중치 ${sig._common.threatWeight})</label><textarea class="in" id="c_t">${esc(sig._common.threat.join(', '))}</textarea>
+      <label class="f" for="c_o">공통 기회어 (가중치 ${sig._common.opportunityWeight})</label><textarea class="in" id="c_o">${esc(sig._common.opportunity.join(', '))}</textarea>
+      <label class="f" for="c_i">제외 구문 (판정 전에 제목에서 지우는 표현, 예: 우수사례 → '수사' 오판 방지)</label><textarea class="in" id="c_i">${esc((sig._common.ignore || []).join(', '))}</textarea></div>
+    ${panels}
+    <div class="panel"><h3>표시 옵션</h3>
+      <label class="toggle"><input type="checkbox" id="hide4" ${LS.get('hideTier4', false) ? 'checked' : ''}> 4등급 언론사(1~3등급 외) 숨기기</label></div>`;
+}
+function saveSettings() {
+  const ag = S.agency;
+  const before = JSON.stringify(allKeywords(ag));
+  const factors = {};
+  FACTORS.forEach((k) => { factors[k] = splitWords($('#kw_' + k).value).filter((w) => !/\sOR\s/i.test(w)); });
+  const base = splitWords($('#kw_base').value);
+  LS.set('kw:' + ag.id, { base: base.length ? base : ag.base, factors });
+  const sig = structuredClone(S.signals);
+  FACTORS.forEach((k) => {
+    sig[k].match = splitWords($('#m_' + k).value);
+    sig[k].opportunity = splitWords($('#o_' + k).value);
+    sig[k].threat = splitWords($('#t_' + k).value);
+  });
+  sig._common.threat = splitWords($('#c_t').value);
+  sig._common.opportunity = splitWords($('#c_o').value);
+  sig._common.ignore = splitWords($('#c_i').value);
+  S.signals = sig; LS.set('signals', sig);
+  LS.set('hideTier4', $('#hide4').checked);
+  const kwChanged = before !== JSON.stringify(allKeywords(ag));
+  process(); // 사전 변경은 재수집 없이 즉시 재판정
+  location.hash = ag.id;
+  toast(kwChanged ? '저장했습니다. 바뀐 키워드로 다시 수집합니다.' : '저장했습니다. 수집 없이 다시 판정했습니다.');
+  if (kwChanged) refresh(true);
+}
+
+/* ===================== 브리핑 복사 ===================== */
+function briefingText() {
+  const P = S.processed, ag = S.agency;
+  const tag = (g) => { const k = g.cls.factors[0]; return k ? `[${S.signals[k].code} ${S.signals[k].label}]` : '[기타]'; };
+  const line = (g) => `${tag(g)} ${g.title} (${g.press}, ${g.date ? fmtHM(g.date) : '시각 미상'}) — 근거: ${g.cls.matchedWords.filter((m) => m.t === g.cls.verdict).map((m) => m.w).join(', ')}`;
+  return [
+    `${ag.name} 언론동향 브리핑 (${fmtFull(S.lastOkAt || new Date())} 기준)`,
+    `위협 ${P.threat.length}건 · 기회 ${P.opp.length}건 · 중립 ${P.neutral.length}건`,
+    '', '■ 위협 요인', ...(P.threat.length ? P.threat.map(line) : ['해당 없음']),
+    '', '■ 기회 요인', ...(P.opp.length ? P.opp.map(line) : ['해당 없음']),
+  ].join('\n');
+}
+/* ===================== AI 요약 프롬프트 빌더 (이 앱은 AI를 호출하지 않음) ===================== */
+const PURPOSE = {
+  boss: { name: '기관장 아침 보고', fmt: ['1. 핵심 요약 3줄(가장 중요한 위협 1개와 기회 1개 포함)', '2. TPESTRE 요인별 동향 표: 요인 | 위협 | 기회 | 근거 기사 번호', '3. 오늘 주의할 이슈 Top 3: 이슈명, 왜 중요한지, 근거 기사 번호', '4. 기관장 확인·결정이 필요한 사항'] },
+  pr: { name: '공보 대응 메모', fmt: ['1. 대응이 필요한 보도 목록(우선순위 순): 기사 번호, 쟁점, 사실관계 확인 필요 항목', '2. 보도별 대응 방향: 해명·설명자료·모니터링 중 무엇이 적절한지와 이유', '3. 기회 보도 확산 방안: 추가 홍보가 가능한 소재', '4. 부서별 확인 요청 사항'] },
+  daily: { name: '일일 동향 요약', fmt: ['1. 오늘의 한 줄 요약', '2. TPESTRE 7개 요인별 2~3문장 요약(해당 기사가 없으면 "해당 없음")', '3. 위협 요인 요약과 기회 요인 요약을 나누어 정리', '4. 내일 이후 계속 지켜볼 이슈'] },
+};
+const LEN = { short: 'A4 반 쪽(약 600자)', one: 'A4 1쪽(약 1,200자)', two: 'A4 2쪽(약 2,400자)' };
+const radio = (n) => document.querySelector(`input[name="${n}"]:checked`).value;
+function buildPrompt() {
+  const P = S.processed, ag = S.agency;
+  const purpose = PURPOSE[radio('pdPurpose')], scope = radio('pdScope'), max = Number(radio('pdMax')), len = LEN[radio('pdLen')];
+  let pool = scope === 't' ? P.threat : scope === 'to' ? [...P.threat, ...P.opp] : P.all;
+  pool = [...pool].sort((a, b) => (b.date?.getTime() || 0) - (a.date?.getTime() || 0)).slice(0, max);
+  const fl = (g) => (g.cls.factors.length ? g.cls.factors.map((k) => `${S.signals[k].code} ${S.signals[k].label}`).join('·') : '기타');
+  const vd = { threat: '위협', opp: '기회', neutral: '중립' };
+  const rows = pool.map((g, i) => {
+    const basis = g.cls.matchedWords.map((m) => m.w).join(', ') || '없음';
+    const dup = g.dups.length ? ` / 같은 내용 ${g.dups.length}건 더(${[...new Set(g.dups.map((d) => d.press))].slice(0, 4).join(', ')})` : '';
+    return `[${i + 1}] (${vd[g.cls.verdict]} · ${fl(g)}) ${g.title}\n    - ${g.press}, ${g.date ? fmtFull(g.date) : '시각 미상'}${dup}\n    - 판정 근거 단어: ${basis}${$('#pdLinks').checked ? `\n    - ${g.link}` : ''}`;
+  });
+  const extra = $('#pdExtra').value.trim();
+  const cnt = { t: pool.filter((g) => g.cls.verdict === 'threat').length, o: pool.filter((g) => g.cls.verdict === 'opp').length };
+  const text = [
+    `# 역할`,
+    `당신은 ${ag.name}의 언론 동향을 분석하는 공보 담당 보좌관입니다.`,
+    ``,
+    `# 과제`,
+    `아래 [기사 목록]만 근거로 "${ag.name} ${purpose.name}"를 작성하세요.`,
+    `- 기준 시각: ${fmtFull(S.lastOkAt || new Date())} (최근 ${WHEN_LABEL[S.when]} 보도)`,
+    `- 기사 수: ${pool.length}건 (위협 ${cnt.t} · 기회 ${cnt.o} · 기타 ${pool.length - cnt.t - cnt.o}), 최신순`,
+    `- 분량: ${len}`,
+    ``,
+    `# 반드시 지킬 규칙`,
+    `1. 목록에는 기사 제목과 언론사만 있습니다. 본문을 본 것처럼 쓰거나 수치·인물·발언을 지어내지 마세요.`,
+    `2. 모든 문장 끝에 근거 기사 번호를 [3], [5][8]처럼 붙이세요. 근거가 없는 문장은 쓰지 마세요.`,
+    `3. 제목만으로 사실관계가 불분명하면 "제목 기준, 원문 확인 필요"라고 적으세요.`,
+    `4. 위협·기회 판정은 규칙 사전에 따른 1차 분류입니다. 제목 내용상 판정이 맞지 않아 보이면 "판정 재검토 필요"로 표시하고 이유를 한 줄로 쓰세요.`,
+    `5. 같은 사안을 다룬 기사는 하나로 묶고, 여러 언론사가 다룬 사안을 더 중요하게 다루세요.`,
+    `6. TPESTRE는 T 기술, P 정치, E 경제, S 사회, T 신뢰, R 규제, E 환경 7개 요인입니다. P(정책 방향·논의)와 R(법규·준수 의무)을 구분하세요.`,
+    `7. 공문서 문체(~함, ~임)로 간결하게 쓰세요.`,
+    ``,
+    `# 출력 형식`,
+    ...purpose.fmt,
+    `5. 맨 끝에 "참고 기사" 목록: 번호, 언론사, 제목`,
+    ...(extra ? [``, `# 추가 요청`, extra] : []),
+    ``,
+    `# 기사 목록`,
+    ...(rows.length ? rows : ['(해당 조건의 기사가 없습니다)']),
+  ].join('\n');
+  $('#pdOut').value = text;
+  $('#pdStat').textContent = `기사 ${pool.length}건 · ${text.length.toLocaleString()}자`;
+  return text;
+}
+function openPrompt() {
+  if (!S.processed) { toast('아직 수집된 기사가 없습니다.'); return; }
+  buildPrompt();
+  const d = $('#promptDlg');
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+}
+$('#promptDlg').addEventListener('change', buildPrompt);
+$('#pdExtra').addEventListener('input', buildPrompt);
+$('#pdCopy').addEventListener('click', async () => {
+  const text = buildPrompt();
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = $('#pdOut'); ta.select(); document.execCommand('copy'); }
+  toast('프롬프트를 복사했습니다. 생성형 AI에 붙여 넣으세요.');
+});
+
+async function copyBriefing() {
+  if (!S.processed) { toast('아직 수집된 기사가 없습니다.'); return; }
+  const text = briefingText();
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } finally { ta.remove(); }
+  }
+  toast('브리핑을 클립보드에 복사했습니다.');
+}
+
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 2600); }
+
+/* ===================== 라우팅 ===================== */
+function show(id) {
+  ['#screenPicker', '#screenBrief', '#screenSettings'].forEach((s) => $(s).classList.toggle('hidden', s !== id));
+}
+function route() {
+  const [id, sub] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const ag = S.byId[id];
+  if (!ag && id) setTimeout(() => toast('해당 기관은 정부조직 개편으로 목록에서 바뀌었습니다. 다시 골라 주세요.'), 50);
+  LS.set('recent', LS.get('recent', []).filter((x) => S.byId[x]));
+  if (!ag) { // 기관 미선택: 아무 뉴스도 불러오지 않는다
+    if (S.ctrl) S.ctrl.abort();
+    S.agency = null; S.raw = null; S.processed = null; S.loading = false; S.reqSeq++;
+    stopTimer(); $('#loadingbar').classList.add('hidden');
+    show('#screenPicker'); renderPicker(); document.title = '언론동향알리미'; return;
+  }
+  const changed = S.agency?.id !== ag.id;
+  if (changed) {
+    S.agency = ag; S.raw = null; S.processed = null; S.lastOkAt = null; S.failedAt = null; S.factorFilter = null; S.wordFilter = null; S.query = ''; $('#nq').value = ''; nqStat('');
+    tierIndex = null;
+    LS.set('recent', [ag.id, ...LS.get('recent', []).filter((x) => x !== ag.id)].slice(0, 5));
+  }
+  $('#agName').textContent = ag.name;
+  const es = embSrc(ag); $('#agEmb').classList.toggle('hidden', !es); if (es) $('#agEmb').src = es; else $('#agEmb').removeAttribute('src');
+  renderExtra();
+  document.title = `${ag.name} · 언론동향알리미`;
+  if (sub === 'settings') { show('#screenSettings'); renderSettings(); window.scrollTo(0, 0); return; }
+  S.view = sub === 'sections' ? 'sections' : 'brief';
+  show('#screenBrief'); renderAll();
+  if (changed || S.lastKey !== ag.id + '|' + S.when) { window.scrollTo(0, 0); refresh(); startTimer(); }
+}
+
+/* ===================== 이벤트 ===================== */
+$('#q').addEventListener('input', renderPicker);
+document.querySelectorAll('#screenPicker .tab').forEach((b) => b.addEventListener('click', () => { S.pickerType = b.dataset.type; renderPicker(); }));
+document.addEventListener('click', (e) => {
+  const rm = e.target.closest('[data-rm]');
+  if (rm) {
+    const id = rm.dataset.rm, name = S.byId[id]?.name || '';
+    LS.set('recent', LS.get('recent', []).filter((x) => x !== id));
+    renderPicker(); toast(`최근 본 기관에서 지웠습니다: ${name}`);
+    const next = document.querySelector('#recentGrid .rm') || $('#q'); next.focus();
+    return;
+  }
+  if (e.target.id === 'recentClear') { LS.set('recent', []); renderPicker(); toast('최근 본 기관을 모두 지웠습니다.'); $('#q').focus(); return; }
+  const card = e.target.closest('.card[data-id]');
+  if (card) { location.hash = card.dataset.id; return; }
+  const fc = e.target.closest('.fhead[data-factor]');
+  if (fc) {
+    const k = fc.dataset.factor;
+    S.factorFilter = S.factorFilter === k ? null : k; renderBrief();
+    if (S.factorFilter) {
+      const b = S.processed.byFactor[k];
+      const target = b.threat.length ? '#grpThreat' : b.opp.length ? '#grpOpp' : '#grpNeutral';
+      if (target === '#grpNeutral') $('#grpNeutral').open = true;
+      $(target).scrollIntoView({ behavior: 'auto', block: 'start' });
+      window.scrollBy(0, -110);
+    }
+    return;
+  }
+  if (e.target.id === 'clearFilter') { S.factorFilter = null; S.wordFilter = null; S.query = ''; $('#nq').value = ''; nqStat(''); renderAll(); return; }
+  const wd = e.target.closest('button.wd[data-word]');
+  if (wd) {
+    S.wordFilter = S.wordFilter === wd.dataset.word ? null : wd.dataset.word; renderBrief();
+    if (S.wordFilter) {
+      const P = S.processed, W = S.wordFilter;
+      const target = P.threat.some((g) => g.tokens.includes(W)) ? '#grpThreat' : P.opp.some((g) => g.tokens.includes(W)) ? '#grpOpp' : '#grpNeutral';
+      if (target === '#grpNeutral') $('#grpNeutral').open = true;
+      $(target).scrollIntoView({ block: 'start' }); window.scrollBy(0, -120);
+    }
+  }
+});
+$('#seg').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-when]'); if (!b || b.dataset.when === S.when) return;
+  S.when = b.dataset.when; LS.set('when', S.when); renderStatus(); refresh(true); startTimer();
+});
+$('#srcSel').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-src]'); if (!b) return;
+  const src = b.dataset.src;
+  if (src === 'naver' && !naverKey()) { openNaver(); return; }
+  const on = S.sources.includes(src);
+  if (on && S.sources.length === 1) { toast('출처를 하나 이상 선택해야 합니다.'); return; }
+  S.sources = on ? S.sources.filter((x) => x !== src) : [...S.sources, src];
+  LS.set('sources', S.sources); renderStatus(); refresh(true); startTimer();
+});
+$('#vtBrief').addEventListener('click', () => { location.hash = S.agency.id; });
+$('#vtSections').addEventListener('click', () => { location.hash = S.agency.id + '/sections'; });
+$('#btnChange').addEventListener('click', () => { location.hash = ''; });
+$('#homeLink').addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', location.pathname); route(); });
+$('#btnSettings').addEventListener('click', () => { location.hash = S.agency.id + '/settings'; });
+$('#btnBack').addEventListener('click', () => { location.hash = S.agency.id; });
+$('#btnCopy').addEventListener('click', copyBriefing);
+$('#btnPrompt').addEventListener('click', openPrompt);
+$('#btnSave').addEventListener('click', saveSettings);
+$('#btnResetKw').addEventListener('click', () => {
+  LS.del('kw:' + S.agency.id); renderSettings(); toast('이 기관의 수집 키워드를 기본값으로 되돌렸습니다. [저장 및 적용]을 눌러 반영하세요.');
+});
+$('#btnResetDict').addEventListener('click', () => {
+  if (!confirm('판정 사전을 기본값으로 되돌릴까요? 직접 추가한 단어가 사라집니다.')) return;
+  S.signals = structuredClone(S.defaultSignals); LS.del('signals'); process(); renderSettings(); toast('사전을 기본값으로 되돌리고 다시 판정했습니다.');
+});
+window.addEventListener('hashchange', route);
+
+/* ===================== 시작 ===================== */
+/* ===================== 네이버 API 키 (사용자 입력, 브라우저에만 저장) ===================== */
+function naverKey() {
+  let k = LS.get('naverKey', null);
+  if (!k) { try { k = JSON.parse(sessionStorage.getItem('pta:naverKey') || 'null'); } catch {} }
+  return k && k.id && k.secret ? k : null;
+}
+function naverBody() {
+  const k = naverKey();
+  return k && S.sources.includes('naver') ? { naverId: k.id, naverSecret: k.secret, naverBackend: k.backend || 'hub' } : {};
+}
+function nkMsg(text, cls) { const m = $('#nkMsg'); m.textContent = text; m.className = 'nk-msg' + (cls ? ' ' + cls : ''); }
+function openNaver() {
+  const k = naverKey(), d = $('#naverDlg');
+  $('#nkId').value = k ? k.id : ''; $('#nkSecret').value = k ? k.secret : '';
+  $('#nkSecret').type = 'password'; $('#nkShow').textContent = '보기'; $('#nkShow').setAttribute('aria-pressed', 'false');
+  $('#nkRemember').checked = k ? !!LS.get('naverKey', null) : true;
+  $('#nkNever').checked = LS.get('naverAsk', '') === 'never';
+  $('#nkClear').classList.toggle('hidden', !k);
+  nkMsg(k ? '저장된 키가 있습니다. 바꾸려면 새 값을 넣고 [확인하고 저장]을 누르세요.' : '');
+  try { sessionStorage.setItem('pta:naverAsked', '1'); } catch {}
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  setTimeout(() => $(k ? '#nkSave' : '#nkId').focus(), 30);
+}
+$('#nkShow').addEventListener('click', () => {
+  const show = $('#nkSecret').type === 'password';
+  $('#nkSecret').type = show ? 'text' : 'password';
+  $('#nkShow').textContent = show ? '숨기기' : '보기'; $('#nkShow').setAttribute('aria-pressed', show);
+});
+$('#nkNever').addEventListener('change', (e) => { if (e.target.checked) LS.set('naverAsk', 'never'); else LS.del('naverAsk'); });
+$('#nkClear').addEventListener('click', () => {
+  LS.del('naverKey'); try { sessionStorage.removeItem('pta:naverKey'); } catch {}
+  $('#nkId').value = ''; $('#nkSecret').value = ''; $('#nkClear').classList.add('hidden');
+  nkMsg('저장된 키를 지웠습니다. 이제 구글 뉴스만 모읍니다.', 'ok'); renderStatus();
+  if (S.agency) refresh(true);
+});
+$('#nkSave').addEventListener('click', async () => {
+  const id = $('#nkId').value.trim(), secret = $('#nkSecret').value.trim();
+  if (!id || !secret) { nkMsg('Client ID와 Client Secret을 모두 넣어 주세요.', 'err'); return; }
+  if (id === secret) { nkMsg('ID와 Secret에 같은 값이 들어갔습니다. 각각 따로 복사해 넣어 주세요.', 'err'); return; }
+  const btn = $('#nkSave'); btn.disabled = true; nkMsg('네이버에 키를 확인하는 중입니다…');
+  try {
+    const res = await fetch('/api/news', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ naverTest: true, naverId: id, naverSecret: secret }) });
+    const r = await res.json();
+    if (!r.ok) {
+      const why = r.status === 401 ? "인증에 실패했습니다. 같은 Application의 [인증 정보] 값인지, Application에 '검색' API가 선택되어 있는지, Secret을 재발급하지 않았는지 확인해 주세요."
+        : r.status === 403 ? "이 Application에 '검색' API 사용 권한이 없습니다. NAVER API HUB의 Application 설정에서 검색을 추가해 주세요."
+        : r.status === 429 ? '오늘 호출 한도를 넘었습니다. 내일 다시 시도해 주세요.'
+        : (r.message || '키를 확인하지 못했습니다.');
+      nkMsg(why, 'err'); return;
+    }
+    const k = { id, secret, backend: r.backend === 'legacy' ? 'legacy' : 'hub' };
+    if ($('#nkRemember').checked) { LS.set('naverKey', k); try { sessionStorage.removeItem('pta:naverKey'); } catch {} }
+    else { LS.del('naverKey'); try { sessionStorage.setItem('pta:naverKey', JSON.stringify(k)); } catch {} }
+    if (!S.sources.includes('naver')) { S.sources = [...S.sources, 'naver']; LS.set('sources', S.sources); }
+    $('#naverDlg').close(); toast('네이버 API 키를 확인하고 저장했습니다.');
+    renderStatus(); if (S.agency) { refresh(true); startTimer(); }
+  } catch { nkMsg('확인 중 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.', 'err'); }
+  finally { btn.disabled = false; }
+});
+$('#btnNaver').addEventListener('click', openNaver);
+$('#footNaver').addEventListener('click', openNaver);
+$('#banner').addEventListener('click', (e) => { if (e.target.closest('[data-open-naver]')) openNaver(); });
+function maybeAskNaver() {
+  let asked = false; try { asked = !!sessionStorage.getItem('pta:naverAsked'); } catch {}
+  if (!naverKey() && LS.get('naverAsk', '') !== 'never' && !asked) openNaver();
+}
+
+loadData().then(() => { route(); maybeAskNaver(); }).catch((e) => {
+  document.body.insertAdjacentHTML('afterbegin', `<div class="banner err wrap">기본 데이터를 불러오지 못했습니다(${esc(e.message)}). 새로고침해 주세요.</div>`);
+});
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
