@@ -167,6 +167,8 @@ GET https://news.google.com/rss/search?q={URL인코딩 키워드}+when:{기간}&
 
 ---
 
+- 실패 대비: 실패한 요청은 0.7초·1.5초 뒤 2개씩 다시 시도한다(네이버 400·401·403은 제외, 총 8초가 넘으면 중단). 그래도 실패하면 1시간 안에 받아 둔 결과를 대신 쓴다. 화면은 요청 실패 시 2초 뒤 한 번 더 시도하고, 실패 배너에 원인을 함께 적는다.
+
 ### 8.4 네이버 뉴스 검색 API (선택 출처)
 - **사용자가 직접 입력한 키**를 쓴다(운영자 서버 키 없음). 브라우저 localStorage `pta:naverKey`(저장 끔: sessionStorage)에 두고, 수집 요청 본문 `naverId`, `naverSecret`으로 서버 함수에 보낸다. 서버는 형식 검사(영문·숫자·_- 4~100자) 후 네이버 호출에만 쓰고 저장·기록하지 않는다.
 - 키 확인: 요청 `{ naverTest: true, naverId, naverSecret }` → 캐시 없이 네이버에 1건 요청 → `{ ok, status, message }`. 401 짝 불일치, 403 검색 권한 없음, 429 한도 초과 안내.
@@ -375,7 +377,7 @@ GET https://news.google.com/rss/search?q={URL인코딩 키워드}+when:{기간}&
 ## 16. PWA
 
 - `manifest.json`: name "언론동향알리미", short_name "언론동향", lang ko, start_url/scope "./", standalone, theme #00739E, background #fff, 아이콘 192·512·maskable·svg.
-- `sw.js`: 설치 시 앱 껍데기(index, manifest, 아이콘, 로고, data 4종) 캐시. GET 같은 출처 요청은 **네트워크 우선, 실패 시 캐시**. `/api/`, `/.netlify/`는 가로채지 않음. 화면을 바꿀 때마다 `VERSION`(현재 `pta-v16`)을 올린다.
+- `sw.js`: 설치 시 앱 껍데기(index, manifest, 아이콘, 로고, data 4종) 캐시. GET 같은 출처 요청은 **네트워크 우선, 실패 시 캐시**. `/api/`, `/.netlify/`는 가로채지 않음. 화면을 바꿀 때마다 `VERSION`(현재 `pta-v17`)을 올린다.
 - iOS: `apple-mobile-web-app-capable`, `apple-touch-icon`.
 
 ## 17. 비기능 요구

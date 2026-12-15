@@ -783,20 +783,15 @@ async function refresh(manual) {
   S.ctrl = new AbortController();
   S.loading = true; renderStatus(); if (!S.raw) renderBrief();
   try {
-    const res = await fetch('/api/news', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: S.ctrl.signal,
-      body: JSON.stringify({ keywords: [...allKeywords(S.agency), ...(S.extraKw[S.agency.id] || [])], when: S.when, sources: S.sources, ...naverBody() }),
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
+    const data = await postNews({ keywords: [...allKeywords(S.agency), ...(S.extraKw[S.agency.id] || [])], when: S.when, sources: S.sources, ...naverBody() }, S.ctrl.signal);
     if (seq !== S.reqSeq) return;
-    if (!Array.isArray(data.items)) throw new Error('형식 오류');
     S.raw = data; S.lastOkAt = new Date(data.fetchedAt || Date.now()); S.failedAt = null;
     S.lastKey = S.agency.id + '|' + S.when;
     process();
   } catch (e) {
     if (e.name === 'AbortError' || seq !== S.reqSeq) return;
     S.failedAt = new Date();
+    S.failReason = /^HTTP/.test(e.message) ? `서버 오류 ${e.message}` : e.message === '형식 오류' ? '서버 응답 형식 오류' : '서버에 연결하지 못함';
     console.warn('갱신 실패', e);
   } finally {
     if (seq === S.reqSeq) { S.loading = false; renderAll(); }
@@ -1028,12 +1023,29 @@ function renderSections() {
     `<li><a href="${esc(g.link)}" target="_blank" rel="noopener noreferrer">${esc(g.title)}</a> <span class="meta" style="display:inline">${esc(g.press)} · ${esc(fmtShort(g.date))}</span></li>`).join('')}</ul>` : '<div class="cnt">현재 기간에 단독·속보 기사가 없습니다.</div>'}</div>${foundSec}${secs}`;
 }
 
+// 수집 요청. 연결 끊김·서버 오류는 잠시 뒤 한 번 더 시도한다. 구글에서 하나도 못 받았고 실패만 있으면 실패로 처리
+async function postNews(body, signal) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetch('/api/news', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!Array.isArray(data.items)) throw new Error('형식 오류');
+      if (!data.items.length && data.failed?.length >= body.keywords.length) throw new Error('HTTP 429 (뉴스 서비스 요청 제한)');
+      return data;
+    } catch (e) {
+      if (e.name === 'AbortError' || attempt >= 1) throw e;
+      await new Promise((r) => setTimeout(r, 2000));
+      if (signal?.aborted) throw e;
+    }
+  }
+}
 function renderStatus() {
   $('#loadingbar').classList.toggle('hidden', !S.loading);
   const b = $('#banner');
   if (S.failedAt) {
     b.className = 'banner err';
-    b.textContent = S.lastOkAt ? `갱신 실패, ${fmtHMKo(S.lastOkAt)} 기준 결과를 보여 드립니다.` : '수집에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+    b.textContent = (S.lastOkAt ? `갱신 실패, ${fmtHMKo(S.lastOkAt)} 기준 결과를 보여 드립니다.` : '수집에 실패했습니다. 잠시 후 다시 시도해 주세요.') + ` (원인: ${S.failReason})`;
   } else if (S.loading && S.raw) {
     b.className = 'banner info'; b.textContent = '최신 기사로 갱신하는 중입니다…';
   } else if (S.raw?.naver === 'nokey' && S.sources.includes('naver')) {
@@ -1043,7 +1055,7 @@ function renderStatus() {
   } else if (S.raw?.naverError && S.raw.naverError.status === 403) {
     b.className = 'banner info'; b.textContent = '네이버 애플리케이션에 「검색」 API 사용 권한이 없어 네이버 기사를 모으지 못했습니다. NAVER API HUB의 Application 설정에서 검색 API를 추가해 주세요.';
   } else if (S.raw?.failed?.length) {
-    b.className = 'banner info'; b.textContent = `키워드 ${S.raw.failed.length}개는 응답이 없어 제외했습니다: ${S.raw.failed.join(', ')}`;
+    b.className = 'banner info'; b.textContent = `검색어 ${S.raw.failed.length}개는 뉴스 서비스가 응답하지 않아 이번 수집에서 빠졌습니다(${S.raw.failed.slice(0, 5).join(', ')}${S.raw.failed.length > 5 ? ' 외' : ''}). 잠시 후 다시 열면 채워집니다.`;
   } else b.className = 'banner hidden';
   $('#asof').textContent = S.lastOkAt ? `${fmtFull(S.lastOkAt)} 기준 · 최근 ${WHEN_LABEL[S.when]}` : (S.loading ? '수집 중…' : '수집 전');
   document.querySelectorAll('#seg button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.when === S.when));

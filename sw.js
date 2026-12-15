@@ -1,5 +1,5 @@
 // 언론동향알리미 service worker: 앱 껍데기는 캐시, /api/news는 항상 네트워크(앱이 마지막 결과를 유지)
-const VERSION = 'pta-v16';
+const VERSION = 'pta-v17';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'assets/metislab-logo.jpg', 'data/emblems.json',
   'data/agencies.json', 'data/signals.json', 'data/press-tier.json'];
 

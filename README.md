@@ -56,7 +56,7 @@
 
 - AI Studio 미리보기에는 Netlify 서버 함수가 없어 `/api/news` 호출이 실패하고 "수집에 실패했습니다"가 뜹니다. 화면·디자인 수정은 그대로 확인할 수 있고, 실제 수집은 Netlify에 다시 배포하거나 `node tools/dev-server.js`로 로컬에서 확인하세요.
 - AI Studio가 React 등으로 바꾸자고 제안해도, 이 앱은 빌드 도구 없는 단일 HTML이 원칙입니다.
-- 수정한 파일을 이 폴더에 덮어쓴 뒤 `netlify deploy --prod --dir . --functions netlify/functions --no-build`로 배포합니다. 화면을 바꿨다면 `sw.js`의 `VERSION` 값(현재 pta-v16)도 올려야 설치된 앱에 바로 반영됩니다.
+- 수정한 파일을 이 폴더에 덮어쓴 뒤 `netlify deploy --prod --dir . --functions netlify/functions --no-build`로 배포합니다. 화면을 바꿨다면 `sw.js`의 `VERSION` 값(현재 pta-v17)도 올려야 설치된 앱에 바로 반영됩니다.
 
 ## 휘장 출처
 

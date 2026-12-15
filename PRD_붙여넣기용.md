@@ -124,6 +124,8 @@ GET https://news.google.com/rss/search?q={URL인코딩 키워드}+when:{기간}&
 - 실패 시 마지막 성공 결과 유지 + 상단 배너 "갱신 실패, OO시 OO분 기준 결과를 보여 드립니다."
 - 일부 키워드 실패 시 안내 배너로 실패 키워드 표시.
 
+- 실패 대비: 실패한 요청은 0.7초·1.5초 뒤 2개씩 다시 시도한다(네이버 400·401·403은 제외, 총 8초가 넘으면 중단). 그래도 실패하면 1시간 안에 받아 둔 결과를 대신 쓴다. 화면은 요청 실패 시 2초 뒤 한 번 더 시도하고, 실패 배너에 원인을 함께 적는다.
+
 ### 6.4 네이버 뉴스 검색 API (선택 출처)
 - **사용자가 직접 입력한 키**를 쓴다(운영자 서버 키 없음). 브라우저 localStorage `pta:naverKey`(저장 끔: sessionStorage)에 두고, 수집 요청 본문 `naverId`, `naverSecret`으로 서버 함수에 보낸다. 서버는 형식 검사(영문·숫자·_- 4~100자) 후 네이버 호출에만 쓰고 저장·기록하지 않는다.
 - 키 확인: 요청 `{ naverTest: true, naverId, naverSecret }` → 캐시 없이 네이버에 1건 요청 → `{ ok, status, message }`. 401 짝 불일치, 403 검색 권한 없음, 429 한도 초과 안내.
@@ -319,7 +321,7 @@ GET https://news.google.com/rss/search?q={URL인코딩 키워드}+when:{기간}&
 ## 14. PWA
 
 - `manifest.json`: name "언론동향알리미", short_name "언론동향", lang ko, start_url/scope "./", standalone, theme #00739E, background #fff, 아이콘 192·512·maskable·svg.
-- `sw.js`: 설치 시 앱 껍데기(index, manifest, 아이콘, 로고, data 4종) 캐시. GET 같은 출처 요청은 **네트워크 우선, 실패 시 캐시**. `/api/`, `/.netlify/`는 가로채지 않음. 화면을 바꿀 때마다 `VERSION`(현재 `pta-v16`)을 올린다.
+- `sw.js`: 설치 시 앱 껍데기(index, manifest, 아이콘, 로고, data 4종) 캐시. GET 같은 출처 요청은 **네트워크 우선, 실패 시 캐시**. `/api/`, `/.netlify/`는 가로채지 않음. 화면을 바꿀 때마다 `VERSION`(현재 `pta-v17`)을 올린다.
 - iOS: `apple-mobile-web-app-capable`, `apple-touch-icon`.
 
 ## 15. 비기능 요구
@@ -1048,6 +1050,7 @@ console.log('top', top.length, 'central', central.length, 'regions', regions.len
 //   제목·원문 링크·발행 시각만 쓴다(description 요약문은 쓰지 않음). 언론사명은 원문 도메인으로 찾는다.
 
 const CACHE_TTL = 10 * 60 * 1000;
+const STALE_TTL = 60 * 60 * 1000;
 const CONCURRENCY = 6;
 const TIMEOUT_MS = 7000;
 const MAX_KEYWORDS = 40;
@@ -1218,29 +1221,51 @@ async function fetchNaver(keyword, when, { id, secret, backend }) {
 
 function pruneCache() {
   const now = Date.now();
-  for (const [k, v] of cache) if (now - v.at >= CACHE_TTL) cache.delete(k);
+  for (const [k, v] of cache) if (now - v.at >= STALE_TTL) cache.delete(k);
 }
 
+// 실패한 요청은 잠시 쉬었다가 2개씩 천천히 다시 시도한다(구글 429·일시 오류 대비). 함수 제한 시간을 넘기지 않게 총 시간을 정해 둔다
+const RETRY_WAITS = [700, 1500];
+const RETRY_BUDGET_MS = 8000;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const canRetry = (reason) => !(reason && reason.naver && [400, 401, 403].includes(reason.naver.status));
+
 async function collect(keywords, when, sources, naverKey) {
+  const started = Date.now();
   const items = [];
   const failed = [];
   let naverError = null;
   const jobs = [];
   for (const k of keywords) {
-    if (sources.includes('google')) jobs.push({ k, label: k, run: () => fetchKeyword(k, when) });
-    if (sources.includes('naver')) jobs.push({ k, label: '네이버: ' + k, run: () => fetchNaver(k, when, naverKey) });
+    if (sources.includes('google')) jobs.push({ label: k, cacheKey: `google|${k}|${when}`, run: () => fetchKeyword(k, when) });
+    if (sources.includes('naver')) jobs.push({ label: '네이버: ' + k, cacheKey: `naver|${k}|${when}`, run: () => fetchNaver(k, when, naverKey) });
   }
   // 동시 요청 6건 이하: 6개씩 묶어 순차 처리
-  for (let i = 0; i < jobs.length; i += CONCURRENCY) {
-    const chunk = jobs.slice(i, i + CONCURRENCY);
-    const results = await Promise.allSettled(chunk.map((j) => j.run()));
-    results.forEach((r, j) => {
-      if (r.status === 'fulfilled') items.push(...r.value);
-      else {
-        failed.push(chunk[j].label);
-        if (!naverError && r.reason && r.reason.naver) naverError = r.reason.naver;
-      }
-    });
+  const runAll = async (list, size) => {
+    const bad = [];
+    for (let i = 0; i < list.length; i += size) {
+      const chunk = list.slice(i, i + size);
+      const results = await Promise.allSettled(chunk.map((j) => j.run()));
+      results.forEach((r, j) => {
+        if (r.status === 'fulfilled') items.push(...r.value);
+        else bad.push({ ...chunk[j], reason: r.reason });
+      });
+    }
+    return bad;
+  };
+  let bad = await runAll(jobs, CONCURRENCY);
+  for (const wait of RETRY_WAITS) {
+    const again = bad.filter((j) => canRetry(j.reason));
+    if (!again.length || Date.now() - started > RETRY_BUDGET_MS - wait) break;
+    await sleep(wait);
+    bad = bad.filter((j) => !canRetry(j.reason)).concat(await runAll(again, 2));
+  }
+  for (const j of bad) {
+    // 다시 시도해도 안 되면 직전에 받아 둔 결과(최대 1시간)를 대신 쓴다
+    const old = cache.get(j.cacheKey);
+    if (old && Date.now() - old.at < STALE_TTL) items.push(...old.items);
+    else failed.push(j.label);
+    if (!naverError && j.reason && j.reason.naver) naverError = j.reason.naver;
   }
   return { items, failed, naverError };
 }
@@ -1499,7 +1524,7 @@ const LEN = { short: 'A4 반 쪽(약 600자)', one: 'A4 1쪽(약 1,200자)', two
 
 ```js
 // 언론동향알리미 service worker: 앱 껍데기는 캐시, /api/news는 항상 네트워크(앱이 마지막 결과를 유지)
-const VERSION = 'pta-v16';
+const VERSION = 'pta-v17';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'assets/metislab-logo.jpg', 'data/emblems.json',
   'data/agencies.json', 'data/signals.json', 'data/press-tier.json'];
 
