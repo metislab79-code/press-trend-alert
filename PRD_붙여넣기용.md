@@ -2,7 +2,7 @@
 
 ## 작업 지시
 
-이 문서대로 웹앱 "언론동향알리미"를 만든다. 완성본: https://press-trend-alert-12081926.netlify.app
+이 문서대로 웹앱 "언론동향알리미"를 만든다. 완성본: https://press-trend-alert-12081926.netlify.app (소스: https://github.com/metislab79-code/press-trend-alert)
 
 1. 부록 A~I의 파일을 내용 그대로 만든다. 한 글자도 바꾸지 않는다.
 2. `node tools/gen-agencies.js data/agencies.json`을 실행해 기관 데이터를 만든다.
@@ -31,7 +31,7 @@
 ## 3. 기술 스택과 산출물
 
 - 프론트: **단일 `index.html`** (HTML + CSS + 바닐라 JS). 빌드 도구·프레임워크 금지.
-- 서버: **Netlify Functions** (Node 18 이상) 파일 1개. 외부 라이브러리 없이 내장 `fetch` 사용.
+- 서버: 함수 파일 1개 `netlify/functions/news.js`(Node 18 이상). 외부 라이브러리 없이 내장 `fetch` 사용. Netlify Functions로 쓰고, Vercel에서는 `api/news.js`가 같은 파일을 불러 쓴다.
 - 저장: 설정은 브라우저 `localStorage`(키 접두어 `pta:`). 서버는 메모리 캐시만.
 - PWA: `manifest.json` + `sw.js`로 홈 화면 설치.
 
@@ -40,6 +40,8 @@
 | `index.html` | 화면 1~4, 프롬프트 빌더, 전체 로직 |
 | `netlify/functions/news.js` | 수집 중계(구글 뉴스 RSS, 네이버 뉴스 검색 API) |
 | `netlify/functions/press-domains.json` | 네이버 기사 원문 도메인 → 언론사명 표 |
+| `api/news.js` | Vercel용 진입점: `netlify/functions/news.js`의 `handler`를 불러 `/api/news`로 제공(요청 본문·메서드를 넘기고 응답 헤더·상태·본문을 그대로 돌려줌) |
+| `vercel.json` | `{ "functions": { "api/news.js": { "maxDuration": 30 } } }` |
 | `netlify.toml` | 배포 설정, `/api/news` → `/.netlify/functions/news` (status 200, force) |
 | `data/agencies.json` | 기관 68곳(기본 기관 2 + 중앙행정기관 50 + 광역시도 16) |
 | `data/signals.json` | 판정 규칙 사전 |
@@ -111,7 +113,7 @@ GET https://news.google.com/rss/search?q={URL인코딩 키워드}+when:{기간}&
   5. XML 파싱(정규식, CDATA·HTML 엔티티 해제). title 끝의 ` - 언론사`가 source와 같으면 잘라 냄
   6. 각 기사에 수집 키워드 표시
   7. **키워드×기간 10분 메모리 캐시**. 적중 시 외부 호출 생략. 만료 항목은 요청 때 정리
-  8. 개별 키워드 실패는 `failed` 배열에 넣고 나머지를 반환. 전체 실패 처리 금지
+  8. **실패 대비**: 묶음 처리가 끝나면 실패한 요청만 0.7초 뒤, 그래도 실패하면 1.5초 뒤에 **2개씩** 다시 시도한다(네이버 400·401·403은 다시 하지 않음, 첫 처리 시작 후 8초가 지났으면 중단). 그래도 실패하면 1시간 안에 받아 둔 캐시 결과를 대신 쓰고, 그것도 없을 때만 `failed` 배열에 넣는다. 나머지는 그대로 반환(전체 실패 처리 금지). 캐시는 10분 동안은 신선한 값으로 쓰고, 1시간까지는 이 대체용으로만 남긴다.
 - 출력: `{ fetchedAt, when, items: [{ title, press, link, pubDate(ISO), keyword, guid }], failed: string[] }`
 - 오류: 키워드 없음 400, 잘못된 JSON 400, POST 외 405, OPTIONS 204. CORS 헤더 허용, `Cache-Control: no-store`.
 
@@ -122,9 +124,9 @@ GET https://news.google.com/rss/search?q={URL인코딩 키워드}+when:{기간}&
 - 자동 갱신 10분. 탭이 백그라운드로 가면 중단, 돌아왔을 때 10분 넘었으면 즉시 갱신.
 - 로딩 중 스켈레톤(첫 로드), 상단 진행 막대, 이전 결과 유지.
 - 실패 시 마지막 성공 결과 유지 + 상단 배너 "갱신 실패, OO시 OO분 기준 결과를 보여 드립니다."
-- 일부 키워드 실패 시 안내 배너로 실패 키워드 표시.
-
-- 실패 대비: 실패한 요청은 0.7초·1.5초 뒤 2개씩 다시 시도한다(네이버 400·401·403은 제외, 총 8초가 넘으면 중단). 그래도 실패하면 1시간 안에 받아 둔 결과를 대신 쓴다. 화면은 요청 실패 시 2초 뒤 한 번 더 시도하고, 실패 배너에 원인을 함께 적는다.
+- 요청 함수 `postNews(body, signal)`: 연결 끊김·서버 오류(HTTP 오류·형식 오류)면 2초 뒤 **한 번 더** 시도한다(취소는 제외). 구글에서 하나도 못 받고 키워드 전부가 실패면 `HTTP 429 (뉴스 서비스 요청 제한)`으로 보고 같은 방식으로 처리한다. 코드는 부록 G-3.
+- 최종 실패 배너: 마지막 성공 결과가 없으면 "수집에 실패했습니다. 잠시 후 다시 시도해 주세요. (원인: …)", 있으면 "갱신 실패, OO시 OO분 기준 결과를 보여 드립니다. (원인: …)". 원인은 `서버 오류 HTTP 502`처럼 상태 코드, `서버에 연결하지 못함`, `서버 응답 형식 오류` 중 하나.
+- 일부 키워드만 실패하면 안내 배너: "검색어 N개는 뉴스 서비스가 응답하지 않아 이번 수집에서 빠졌습니다(앞 5개 + 외). 잠시 후 다시 열면 채워집니다."
 
 ### 6.4 네이버 뉴스 검색 API (선택 출처)
 - **사용자가 직접 입력한 키**를 쓴다(운영자 서버 키 없음). 브라우저 localStorage `pta:naverKey`(저장 끔: sessionStorage)에 두고, 수집 요청 본문 `naverId`, `naverSecret`으로 서버 함수에 보낸다. 서버는 형식 검사(영문·숫자·_- 4~100자) 후 네이버 호출에만 쓰고 저장·기록하지 않는다.
@@ -361,11 +363,21 @@ GET https://news.google.com/rss/search?q={URL인코딩 키워드}+when:{기간}&
 
 ## 17. 배포
 
+**Netlify** (앱 폴더에서)
 ```powershell
 netlify deploy --prod --dir . --functions netlify/functions --no-build
 ```
 - 새 사이트는 팀 기본 설정에 따라 "팀 멤버만 보기"로 시작할 수 있다. 공개하려면 사이트 설정에서 방문자 접근(Visitor access)을 공개로 바꾼다(API: `sso_login: false`).
-- 로컬 확인: `node tools/dev-server.js` → http://localhost:8790 (정적 파일 + `/api/news`를 서버 함수로 연결)
+- GitHub와 연결돼 있지 않아 푸시해도 배포되지 않는다. 페이지를 바꾸면 `sw.js`의 `VERSION`을 올려 옛 캐시를 비운다.
+
+**Vercel** (GitHub 저장소 연결)
+- 저장소를 Vercel 프로젝트로 가져오면 `main` 푸시마다 자동 배포된다. 프레임워크 설정은 "Other", 빌드 명령 없음, 출력 폴더는 루트.
+- `api/news.js`가 `/api/news`를 제공하므로 `netlify.toml`의 주소 연결은 쓰이지 않는다. 함수 최대 실행 시간은 `vercel.json`에서 30초.
+- 네이버 API 키는 접속 주소(origin)마다 따로 저장되므로 Netlify 주소와 Vercel 주소에서 각각 입력한다.
+
+**GitHub**: https://github.com/metislab79-code/press-trend-alert (공개, `main`). 키·`.env`·`.netlify/`·ZIP은 `.gitignore`로 올리지 않는다.
+
+**로컬 확인**: `node tools/dev-server.js` → http://localhost:8790 (정적 파일 + `/api/news`를 서버 함수로 연결). 이 서버를 끄면 그 주소의 화면은 수집에 실패한다.
 
 ## 부록
 
@@ -378,7 +390,7 @@ netlify deploy --prod --dir . --functions netlify/functions --no-build
 | E | `data/emblems.json` |
 | F | `netlify/functions/news.js` |
 | G | `index.html` 스크립트에 넣는 코드 |
-| H | `netlify.toml`, `manifest.json`, `sw.js` |
+| H | `netlify.toml`, `api/news.js`, `vercel.json`, `manifest.json`, `sw.js` |
 | I | `tools/dev-server.js` |
 
 ### 부록 A. `data/signals.json`
@@ -1469,6 +1481,59 @@ const PURPOSE = {
 const LEN = { short: 'A4 반 쪽(약 600자)', one: 'A4 1쪽(약 1,200자)', two: 'A4 2쪽(약 2,400자)' };
 ```
 
+G-3. 수집 요청과 전체 뉴스 검색 (§8.3, §11 뉴스 검색). `refresh()`는 `postNews({ keywords, when, sources, ...naverBody() }, signal)`의 결과를 `S.raw`로 쓴다.
+
+```js
+// 수집 요청. 연결 끊김·서버 오류는 잠시 뒤 한 번 더 시도한다. 구글에서 하나도 못 받았고 실패만 있으면 실패로 처리
+async function postNews(body, signal) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetch('/api/news', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!Array.isArray(data.items)) throw new Error('형식 오류');
+      if (!data.items.length && data.failed?.length >= body.keywords.length) throw new Error('HTTP 429 (뉴스 서비스 요청 제한)');
+      return data;
+    } catch (e) {
+      if (e.name === 'AbortError' || attempt >= 1) throw e;
+      await new Promise((r) => setTimeout(r, 2000));
+      if (signal?.aborted) throw e;
+    }
+  }
+}
+```
+
+```js
+let qTimer, outTimer, outSeq = 0;
+const searched = new Set(); // 기관|기간|출처|검색어
+function nqStat(text) { const el = $('#nqStat'); el.textContent = text || ''; el.classList.toggle('hidden', !text); }
+async function searchOutside(q) {
+  if (!S.agency || !S.raw || q.length < 2 || /\sOR\s/i.test(q)) return;
+  const ag = S.agency, key = [ag.id, S.when, S.sources.join('+'), q].join('|');
+  if (allKeywords(ag).includes(q) || (searched.has(key) && (S.extraKw[ag.id] || []).includes(q))) { nqStat(`'${q}': 수집된 기사와 전체 뉴스에서 찾은 결과입니다.`); return; }
+  const seq = ++outSeq;
+  nqStat(`'${q}': 전체 뉴스에서도 찾는 중입니다…`);
+  try {
+    const res = await fetch('/api/news', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ keywords: [q], when: S.when, sources: S.sources, ...naverBody() }) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (S.agency !== ag || !S.raw) return;
+    const cnt = () => (S.processed ? S.processed.all.length + S.processed.irrelevant.length + ['threat', 'opp', 'neutral'].reduce((n, k) => n + S.processed.found[k].length, 0) : 0);
+    const before = cnt();
+    S.raw.items.push(...(data.items || []));
+    searched.add(key);
+    S.extraKw[ag.id] = [...(S.extraKw[ag.id] || []).filter((k) => k !== q), q].slice(-5); // 자동 갱신 때도 유지(최근 5개)
+    process(); renderExtra();
+    const added = cnt() - before;
+    if (seq === outSeq) nqStat(`'${q}': 전체 뉴스에서 ${(data.items || []).length}건을 찾아 새 기사 ${added}건을 더했습니다.`);
+    renderAll();
+  } catch (e) {
+    if (seq === outSeq) nqStat(`'${q}': 전체 뉴스 검색에 실패했습니다. 수집된 기사에서 찾은 결과만 보여 드립니다.`);
+  }
+}
+```
+
 ### 부록 H. 배포·PWA 설정
 
 `netlify.toml`
@@ -1496,6 +1561,28 @@ const LEN = { short: 'A4 반 쪽(약 600자)', one: 'A4 1쪽(약 1,200자)', two
   for = "/data/*"
   [headers.values]
     Cache-Control = "no-cache"
+```
+
+`api/news.js` (Vercel용)
+
+```js
+// Vercel용 진입점: Netlify 함수(netlify/functions/news.js)를 그대로 불러 /api/news 로 연결한다
+const { handler } = require('../netlify/functions/news.js');
+
+module.exports = async (req, res) => {
+  const body = typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {});
+  const out = await handler({ httpMethod: req.method, body, headers: req.headers });
+  for (const [k, v] of Object.entries(out.headers || {})) res.setHeader(k, v);
+  res.status(out.statusCode).send(out.body || '');
+};
+```
+
+`vercel.json`
+
+```json
+{
+  "functions": { "api/news.js": { "maxDuration": 30 } }
+}
 ```
 
 `manifest.json`

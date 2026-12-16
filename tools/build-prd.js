@@ -59,6 +59,16 @@ const pick = (start, endPrefix) => {
 };
 const purpose = pick('const PURPOSE = {', '};') + '\n' + html.find((l) => l.startsWith('const LEN = '));
 
+// 수집 요청(postNews)과 전체 뉴스 검색(searchOutside) 코드
+const sliceFn = (startPrefix, endPrefix) => {
+  const a = html.findIndex((l) => l.startsWith(startPrefix));
+  const b = html.findIndex((l, i) => i > a && l.startsWith(endPrefix));
+  if (a < 0 || b < 0) throw new Error('index.html에서 ' + startPrefix + ' 위치를 찾지 못했습니다');
+  return html.slice(a, b).join('\n').replace(/\s+$/, '');
+};
+const postNewsCode = sliceFn('// 수집 요청. 연결 끊김', 'function renderStatus(');
+const searchCode = sliceFn('let qTimer, outTimer, outSeq', "$('#nq').addEventListener('input'");
+
 /* ---------- 데이터 ---------- */
 const agencies = JSON.parse(read('data/agencies.json'));
 const emblems = JSON.parse(read('data/emblems.json'));
@@ -73,7 +83,7 @@ const head = `# 언론동향알리미 PRD
 
 ## 작업 지시
 
-이 문서대로 웹앱 "언론동향알리미"를 만든다. 완성본: https://press-trend-alert-12081926.netlify.app
+이 문서대로 웹앱 "언론동향알리미"를 만든다. 완성본: https://press-trend-alert-12081926.netlify.app (소스: https://github.com/metislab79-code/press-trend-alert)
 
 1. 부록 A~I의 파일을 내용 그대로 만든다. 한 글자도 바꾸지 않는다.
 2. \`node tools/gen-agencies.js data/agencies.json\`을 실행해 기관 데이터를 만든다.
@@ -99,7 +109,7 @@ const appendix = `
 | E | \`data/emblems.json\` |
 | F | \`netlify/functions/news.js\` |
 | G | \`index.html\` 스크립트에 넣는 코드 |
-| H | \`netlify.toml\`, \`manifest.json\`, \`sw.js\` |
+| H | \`netlify.toml\`, \`api/news.js\`, \`vercel.json\`, \`manifest.json\`, \`sw.js\` |
 | I | \`tools/dev-server.js\` |
 
 ### 부록 A. \`data/signals.json\`
@@ -140,11 +150,25 @@ G-2. AI 요약 프롬프트의 용도별 출력 형식과 분량 문구
 
 ${fence('js', purpose)}
 
+G-3. 수집 요청과 전체 뉴스 검색 (§8.3, §11 뉴스 검색). \`refresh()\`는 \`postNews({ keywords, when, sources, ...naverBody() }, signal)\`의 결과를 \`S.raw\`로 쓴다.
+
+${fence('js', postNewsCode)}
+
+${fence('js', searchCode)}
+
 ### 부록 H. 배포·PWA 설정
 
 \`netlify.toml\`
 
 ${fence('toml', read('netlify.toml'))}
+
+\`api/news.js\` (Vercel용)
+
+${fence('js', read('api/news.js'))}
+
+\`vercel.json\`
+
+${fence('json', read('vercel.json'))}
 
 \`manifest.json\`
 
